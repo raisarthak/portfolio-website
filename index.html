@@ -3,18 +3,77 @@
 
 <head>
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Sarthak Rai - Web Developer Portfolio">
+    <!-- Primary Meta Tags -->
+    <title>Sarthak Rai | Full Stack Developer & Software Engineer</title>
+    <meta name="title" content="Sarthak Rai | Full Stack Developer & Software Engineer">
+    <meta name="description" content="Portfolio of Sarthak Rai — Full Stack Developer specializing in responsive React/modern web applications, Node.js/Python backends, and AI/ML solutions.">
+    <meta name="keywords" content="Sarthak Rai, Web Developer, Full Stack Developer, React, JavaScript, Python, Node.js, Portfolio">
+    <meta name="author" content="Sarthak Rai">
+    <meta name="robots" content="index, follow">
 
-    <title>Sarthak Rai | Web Developer</title>
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://sarthakrai.dev/">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="alternate icon" href="favicon.svg">
+
+    <!-- Open Graph / Facebook / LinkedIn -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sarthakrai.dev/">
+    <meta property="og:title" content="Sarthak Rai | Full Stack Developer & Software Engineer">
+    <meta property="og:description" content="Explore projects, skills, and experience of Sarthak Rai — Engineering responsive web applications and scalable backends.">
+    <meta property="og:image" content="images/profile.png">
+    <meta property="og:site_name" content="Sarthak Rai Portfolio">
+
+    <!-- Twitter Cards -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://sarthakrai.dev/">
+    <meta property="twitter:title" content="Sarthak Rai | Full Stack Developer & Software Engineer">
+    <meta property="twitter:description" content="Explore projects, skills, and experience of Sarthak Rai — Engineering responsive web applications and scalable backends.">
+    <meta property="twitter:image" content="images/profile.png">
+
+    <!-- Structured Data (JSON-LD) for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Sarthak Rai",
+      "jobTitle": "Full Stack Developer",
+      "url": "https://sarthakrai.dev/",
+      "image": "images/profile.png",
+      "sameAs": [
+        "https://github.com/raisarthakk",
+        "https://www.linkedin.com/in/sarthak-rai-202a9a396/"
+      ],
+      "knowsAbout": ["Full Stack Development", "JavaScript", "Python", "React", "Node.js", "MySQL", "AI/ML"]
+    }
+    </script>
 
     <!-- CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+    <!-- ================= PAGE PRELOADER (UIVERSE HOURGLASS) ================= -->
+    <div id="preloader" class="preloader" aria-hidden="true">
+        <div class="hourglassBackground">
+            <div class="hourglassContainer">
+                <div class="hourglassCurves"></div>
+                <div class="hourglassCapTop"></div>
+                <div class="hourglassGlassTop"></div>
+                <div class="hourglassGlass"></div>
+                <div class="hourglassSand"></div>
+                <div class="hourglassSandStream"></div>
+                <div class="hourglassCapBottom"></div>
+                <div class="hourglassGlassBottom"></div>
+            </div>
+        </div>
+        <p class="preloader-text">Initializing<span>...</span></p>
+    </div>
+
     <svg class="svg-sprite" aria-hidden="true">
         <symbol id="icon-moon" viewBox="0 0 24 24">
             <path d="M21 12.8A8.5 8.5 0 0 1 11.2 3 8.5 8.5 0 1 0 21 12.8Z" />
@@ -86,193 +145,234 @@
             <path d="m18 15-6-6-6 6" />
         </symbol>
 
+        <!-- [DOCK ICONS] Navigation icons for Dock component -->
+        <symbol id="icon-home" viewBox="0 0 24 24">
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
+        </symbol>
+
+        <symbol id="icon-user" viewBox="0 0 24 24">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+        </symbol>
+
+        <symbol id="icon-folder" viewBox="0 0 24 24">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+        </symbol>
+
+        <symbol id="icon-chevron-down" viewBox="0 0 24 24">
+            <path d="m6 9 6 6 6-6" />
+        </symbol>
+
+        <symbol id="icon-check" viewBox="0 0 24 24">
+            <polyline points="20 6 9 17 4 12" />
+        </symbol>
+
+        <symbol id="icon-help" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" stroke-width="3" stroke-linecap="round" />
+        </symbol>
+
         <!-- ================= OFFICIAL BRAND SKILLS ICONS ================= -->
 
         <!-- Python — official blue/yellow snake -->
         <symbol id="icon-python" viewBox="0 0 24 24">
-            <path fill="#3776AB" d="M11.91 2c-5.06 0-4.75 2.19-4.75 2.19l.01 2.27h4.82v.69H5.21S2 6.78 2 11.88c0 5.11 2.8 4.94 2.8 4.94h1.67v-2.33s-.09-2.8 2.76-2.8h4.75s2.68.04 2.68-2.61V4.65S17.15 2 11.91 2zm-2.6 1.48a.93.93 0 1 1 0 1.86.93.93 0 0 1 0-1.86z"/>
-            <path fill="#FFD438" d="M12.09 22c5.06 0 4.75-2.19 4.75-2.19l-.01-2.27h-4.82v-.69h6.78S22 17.22 22 12.12c0-5.11-2.8-4.94-2.8-4.94h-1.67v2.33s.09 2.8-2.76 2.8h-4.75s-2.68-.04-2.68 2.61v4.33S6.85 22 12.09 22zm2.6-1.48a.93.93 0 1 1 0-1.86.93.93 0 0 1 0 1.86z"/>
+            <path fill="#3776AB"
+                d="M11.91 2c-5.06 0-4.75 2.19-4.75 2.19l.01 2.27h4.82v.69H5.21S2 6.78 2 11.88c0 5.11 2.8 4.94 2.8 4.94h1.67v-2.33s-.09-2.8 2.76-2.8h4.75s2.68.04 2.68-2.61V4.65S17.15 2 11.91 2zm-2.6 1.48a.93.93 0 1 1 0 1.86.93.93 0 0 1 0-1.86z" />
+            <path fill="#FFD438"
+                d="M12.09 22c5.06 0 4.75-2.19 4.75-2.19l-.01-2.27h-4.82v-.69h6.78S22 17.22 22 12.12c0-5.11-2.8-4.94-2.8-4.94h-1.67v2.33s.09 2.8-2.76 2.8h-4.75s-2.68-.04-2.68 2.61v4.33S6.85 22 12.09 22zm2.6-1.48a.93.93 0 1 1 0-1.86.93.93 0 0 1 0 1.86z" />
         </symbol>
 
         <!-- JavaScript — official yellow badge with JS -->
         <symbol id="icon-javascript" viewBox="0 0 24 24">
-            <rect width="24" height="24" rx="3.5" fill="#F7DF1E"/>
-            <path fill="#000000" d="M6.5 17.5l2.2-1.3c.4.8.8 1.4 1.7 1.4.9 0 1.4-.4 1.4-1.5v-7.3h2.5v7.4c0 2.6-1.5 3.9-3.8 3.9-2.1 0-3.4-1-4-2.6zm8.8-1.5l2.1-1.2c.6 1 1.4 1.6 2.5 1.6 1 0 1.6-.5 1.6-1.2 0-.8-.7-1.1-1.9-1.6l-.7-.3c-2-.8-3.3-1.9-3.3-4.1 0-2 1.6-3.6 4.1-3.6 1.8 0 3.1.7 4 2.2l-2 1.3c-.5-.8-1.1-1.2-2-1.2-.9 0-1.5.5-1.5 1.1 0 .7.6 1 1.7 1.4l.7.3c2.4 1 3.6 2.1 3.6 4.3 0 2.5-1.9 3.8-4.4 3.8-2.6 0-4.3-1.3-5-3z"/>
+            <rect width="24" height="24" rx="3.5" fill="#F7DF1E" />
+            <path fill="#000000"
+                d="M6.5 17.5l2.2-1.3c.4.8.8 1.4 1.7 1.4.9 0 1.4-.4 1.4-1.5v-7.3h2.5v7.4c0 2.6-1.5 3.9-3.8 3.9-2.1 0-3.4-1-4-2.6zm8.8-1.5l2.1-1.2c.6 1 1.4 1.6 2.5 1.6 1 0 1.6-.5 1.6-1.2 0-.8-.7-1.1-1.9-1.6l-.7-.3c-2-.8-3.3-1.9-3.3-4.1 0-2 1.6-3.6 4.1-3.6 1.8 0 3.1.7 4 2.2l-2 1.3c-.5-.8-1.1-1.2-2-1.2-.9 0-1.5.5-1.5 1.1 0 .7.6 1 1.7 1.4l.7.3c2.4 1 3.6 2.1 3.6 4.3 0 2.5-1.9 3.8-4.4 3.8-2.6 0-4.3-1.3-5-3z" />
         </symbol>
 
         <!-- TypeScript — official blue badge with TS -->
         <symbol id="icon-typescript" viewBox="0 0 24 24">
-            <rect width="24" height="24" rx="3.5" fill="#3178C6"/>
-            <path fill="#FFFFFF" d="M4 8.5h8v2.3H9.2v7.7H6.7v-7.7H4V8.5zm11.3 6.8l2.2-1.2c.6 1 1.3 1.5 2.3 1.5.9 0 1.4-.4 1.4-1 0-.7-.6-1-1.8-1.5l-.7-.3c-1.8-.8-3.1-1.8-3.1-3.8 0-1.9 1.5-3.4 3.8-3.4 1.7 0 3 .7 3.8 2.1l-2 1.2c-.4-.7-1-1.1-1.8-1.1-.8 0-1.3.4-1.3 1 0 .6.5.9 1.6 1.3l.7.3c2.2.9 3.3 2 3.3 4 0 2.3-1.8 3.6-4.1 3.6-2.4 0-4-1.2-4.7-2.7z"/>
+            <rect width="24" height="24" rx="3.5" fill="#3178C6" />
+            <path fill="#FFFFFF"
+                d="M4 8.5h8v2.3H9.2v7.7H6.7v-7.7H4V8.5zm11.3 6.8l2.2-1.2c.6 1 1.3 1.5 2.3 1.5.9 0 1.4-.4 1.4-1 0-.7-.6-1-1.8-1.5l-.7-.3c-1.8-.8-3.1-1.8-3.1-3.8 0-1.9 1.5-3.4 3.8-3.4 1.7 0 3 .7 3.8 2.1l-2 1.2c-.4-.7-1-1.1-1.8-1.1-.8 0-1.3.4-1.3 1 0 .6.5.9 1.6 1.3l.7.3c2.2.9 3.3 2 3.3 4 0 2.3-1.8 3.6-4.1 3.6-2.4 0-4-1.2-4.7-2.7z" />
         </symbol>
 
         <!-- Java — official red/blue coffee cup -->
         <symbol id="icon-java" viewBox="0 0 24 24">
-            <path fill="#5382A1" d="M8.8 19.3s-1.3.1-2.4.2c-1.3.1-2.3 0-2.3 0s-.6.5 1.2.7c2.1.3 4.2.2 6.4 0 1.8-.2 3.8-.5 3.8-.5s-.8-.5-2.2-.6c-1.5-.2-4.5.2-4.5.2zm-1-2.7s-1.8.2-3.3.4c-1.8.2-3 .1-3 .1s-.8.6 1.4.9c2.7.4 5.8.3 8.8 0 2.5-.2 5.1-.7 5.1-.7s-1-.6-2.9-.8c-2-.3-6.1.1-6.1.1zm8-4.2c.8.9.5 1.7-.8 2.4-2.5 1.3-6.8 1.4-9.3.4-.8-.3-1.5-.7-1-1.4.5-.7 1.6-.6 2.6-.4 3.4.6 7.4.5 9-.4.3-.2.3-.3-.5-.6zm-5-3.8c1.3.4 1.7 1.2.9 2-1.7 1.4-5.8 1.6-8.2.6-.7-.3-1.4-.7-.9-1.4.5-.7 1.6-.6 2.5-.4 2.8.5 6.2.3 7.4-.6-.2-.2-.2-.2-.7-.2zm1.6-3.8c-1.4.2-2.8 1.5-2.1 2.8.6 1.1 2.5 1.5 3.4 2.2 1.3 1 1 2.4-.4 3.3.1 0 .3 0 .4-.1 1.6-1 2.1-2.5 1.2-3.8-.9-1.2-2.7-1.6-3.4-2.4-.6-.7-.2-1.5.9-2zm-3.3 0c-1 .2-1.9 1.1-1.5 2 .4.8 1.7 1.1 2.3 1.6.9.7.7 1.7-.3 2.3.1 0 .2 0 .3 0 1.1-.7 1.4-1.8.8-2.7-.6-.9-1.8-1.1-2.3-1.7-.4-.5-.1-1.1.7-1.5z" />
-            <path fill="#EA2D2E" d="M12.9 2.5c.3.5.2 1.1-.3 1.7-.7.8-1.8 1.3-2.6 2.2-.8.9-.7 1.8.1 2.6.1 0 .2 0 .3-.1 1.1-.9 1.4-2.1.8-3.1-.6-.9-1.7-1.3-2-2-.3-.6 0-1.1.7-1.5.4-.1.7.2 3 .2z"/>
+            <path fill="#5382A1"
+                d="M8.8 19.3s-1.3.1-2.4.2c-1.3.1-2.3 0-2.3 0s-.6.5 1.2.7c2.1.3 4.2.2 6.4 0 1.8-.2 3.8-.5 3.8-.5s-.8-.5-2.2-.6c-1.5-.2-4.5.2-4.5.2zm-1-2.7s-1.8.2-3.3.4c-1.8.2-3 .1-3 .1s-.8.6 1.4.9c2.7.4 5.8.3 8.8 0 2.5-.2 5.1-.7 5.1-.7s-1-.6-2.9-.8c-2-.3-6.1.1-6.1.1zm8-4.2c.8.9.5 1.7-.8 2.4-2.5 1.3-6.8 1.4-9.3.4-.8-.3-1.5-.7-1-1.4.5-.7 1.6-.6 2.6-.4 3.4.6 7.4.5 9-.4.3-.2.3-.3-.5-.6zm-5-3.8c1.3.4 1.7 1.2.9 2-1.7 1.4-5.8 1.6-8.2.6-.7-.3-1.4-.7-.9-1.4.5-.7 1.6-.6 2.5-.4 2.8.5 6.2.3 7.4-.6-.2-.2-.2-.2-.7-.2zm1.6-3.8c-1.4.2-2.8 1.5-2.1 2.8.6 1.1 2.5 1.5 3.4 2.2 1.3 1 1 2.4-.4 3.3.1 0 .3 0 .4-.1 1.6-1 2.1-2.5 1.2-3.8-.9-1.2-2.7-1.6-3.4-2.4-.6-.7-.2-1.5.9-2zm-3.3 0c-1 .2-1.9 1.1-1.5 2 .4.8 1.7 1.1 2.3 1.6.9.7.7 1.7-.3 2.3.1 0 .2 0 .3 0 1.1-.7 1.4-1.8.8-2.7-.6-.9-1.8-1.1-2.3-1.7-.4-.5-.1-1.1.7-1.5z" />
+            <path fill="#EA2D2E"
+                d="M12.9 2.5c.3.5.2 1.1-.3 1.7-.7.8-1.8 1.3-2.6 2.2-.8.9-.7 1.8.1 2.6.1 0 .2 0 .3-.1 1.1-.9 1.4-2.1.8-3.1-.6-.9-1.7-1.3-2-2-.3-.6 0-1.1.7-1.5.4-.1.7.2 3 .2z" />
         </symbol>
 
         <!-- C / C++ — official blue hexagon with C++ -->
         <symbol id="icon-cpp" viewBox="0 0 24 24">
-            <path fill="#00599C" d="M12 2L2 7.8v11.4L12 22l10-4.8V7.8L12 2z"/>
-            <path fill="#659AD2" d="M12 4.1L4 8.7v8.6l8 3.8 8-3.8V8.7L12 4.1z"/>
-            <path fill="#FFFFFF" d="M11.5 14.6c-.8.6-1.7.9-2.7.9-2.2 0-3.8-1.5-3.8-3.5s1.6-3.5 3.8-3.5c1 0 1.9.3 2.7.9l-1 1.5c-.5-.4-1-.6-1.7-.6-1.2 0-2.1.9-2.1 2s.9 2 2.1 2c.7 0 1.2-.2 1.7-.6l1 1.4zm3.8-2.6h1.2v-1.2h1.2v1.2h1.2v1.2h-1.2v1.2h-1.2v-1.2h-1.2V12zm4.2 0h1.2v-1.2h1.2v1.2h1.2v1.2h-1.2v1.2h-1.2v-1.2h-1.2V12z"/>
+            <path fill="#00599C" d="M12 2L2 7.8v11.4L12 22l10-4.8V7.8L12 2z" />
+            <path fill="#659AD2" d="M12 4.1L4 8.7v8.6l8 3.8 8-3.8V8.7L12 4.1z" />
+            <path fill="#FFFFFF"
+                d="M11.5 14.6c-.8.6-1.7.9-2.7.9-2.2 0-3.8-1.5-3.8-3.5s1.6-3.5 3.8-3.5c1 0 1.9.3 2.7.9l-1 1.5c-.5-.4-1-.6-1.7-.6-1.2 0-2.1.9-2.1 2s.9 2 2.1 2c.7 0 1.2-.2 1.7-.6l1 1.4zm3.8-2.6h1.2v-1.2h1.2v1.2h1.2v1.2h-1.2v1.2h-1.2v-1.2h-1.2V12zm4.2 0h1.2v-1.2h1.2v1.2h1.2v1.2h-1.2v1.2h-1.2v-1.2h-1.2V12z" />
         </symbol>
 
         <!-- React — official cyan atom -->
         <symbol id="icon-react" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="2.2" fill="#61DAFB"/>
+            <circle cx="12" cy="12" r="2.2" fill="#61DAFB" />
             <g fill="none" stroke="#61DAFB" stroke-width="1.3">
-                <ellipse cx="12" cy="12" rx="10" ry="3.8"/>
-                <ellipse cx="12" cy="12" rx="10" ry="3.8" transform="rotate(60 12 12)"/>
-                <ellipse cx="12" cy="12" rx="10" ry="3.8" transform="rotate(120 12 12)"/>
+                <ellipse cx="12" cy="12" rx="10" ry="3.8" />
+                <ellipse cx="12" cy="12" rx="10" ry="3.8" transform="rotate(60 12 12)" />
+                <ellipse cx="12" cy="12" rx="10" ry="3.8" transform="rotate(120 12 12)" />
             </g>
         </symbol>
 
         <!-- HTML5 — official orange badge -->
         <symbol id="icon-html5" viewBox="0 0 24 24">
-            <path fill="#E34F26" d="M2.5 2l1.7 19.3L12 24l7.8-2.7L21.5 2H2.5z"/>
-            <path fill="#EF652A" d="M12 3.8v18.1l6.4-2.2 1.4-15.9H12z"/>
-            <path fill="#EBEBEB" d="M12 8.7H7.3l.3 3.6h4.4V8.7zm0 6.6H9.7l-.2-2.1H7.1l.4 4.7 4.5 1.3V15.3z"/>
-            <path fill="#FFFFFF" d="M12 8.7h4.8l-.5 5.3-4.3 1.3v-2.2l2.3-.7.2-2h-2.5V8.7zm0-3.3h5.1l.3-3.6H12v3.6z"/>
+            <path fill="#E34F26" d="M2.5 2l1.7 19.3L12 24l7.8-2.7L21.5 2H2.5z" />
+            <path fill="#EF652A" d="M12 3.8v18.1l6.4-2.2 1.4-15.9H12z" />
+            <path fill="#EBEBEB" d="M12 8.7H7.3l.3 3.6h4.4V8.7zm0 6.6H9.7l-.2-2.1H7.1l.4 4.7 4.5 1.3V15.3z" />
+            <path fill="#FFFFFF" d="M12 8.7h4.8l-.5 5.3-4.3 1.3v-2.2l2.3-.7.2-2h-2.5V8.7zm0-3.3h5.1l.3-3.6H12v3.6z" />
         </symbol>
 
         <!-- CSS3 — official blue badge -->
         <symbol id="icon-css3" viewBox="0 0 24 24">
-            <path fill="#1572B6" d="M2.5 2l1.7 19.3L12 24l7.8-2.7L21.5 2H2.5z"/>
-            <path fill="#33A9DC" d="M12 3.8v18.1l6.4-2.2 1.4-15.9H12z"/>
-            <path fill="#EBEBEB" d="M12 8.7H7.3l.3 3.6h4.4V8.7zm0 6.6H9.7l-.2-2.1H7.1l.4 4.7 4.5 1.3V15.3z"/>
-            <path fill="#FFFFFF" d="M12 8.7h4.8l-.5 5.3-4.3 1.3v-2.2l2.3-.7.2-2.4H12V8.7z"/>
+            <path fill="#1572B6" d="M2.5 2l1.7 19.3L12 24l7.8-2.7L21.5 2H2.5z" />
+            <path fill="#33A9DC" d="M12 3.8v18.1l6.4-2.2 1.4-15.9H12z" />
+            <path fill="#EBEBEB" d="M12 8.7H7.3l.3 3.6h4.4V8.7zm0 6.6H9.7l-.2-2.1H7.1l.4 4.7 4.5 1.3V15.3z" />
+            <path fill="#FFFFFF" d="M12 8.7h4.8l-.5 5.3-4.3 1.3v-2.2l2.3-.7.2-2.4H12V8.7z" />
         </symbol>
 
         <!-- Tailwind CSS — official cyan wave -->
         <symbol id="icon-tailwindcss" viewBox="0 0 24 24">
-            <path fill="#06B6D4" d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.336 6.182 14.975 4.8 12.001 4.8zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624 1.177 1.194 2.538 2.576 5.512 2.576 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.336 13.382 8.975 12 6.001 12z"/>
+            <path fill="#06B6D4"
+                d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.336 6.182 14.975 4.8 12.001 4.8zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624 1.177 1.194 2.538 2.576 5.512 2.576 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.336 13.382 8.975 12 6.001 12z" />
         </symbol>
 
         <!-- Bootstrap — official purple squircle with B -->
         <symbol id="icon-bootstrap" viewBox="0 0 24 24">
-            <path fill="#7952B3" d="M3.5 2h17a1.5 1.5 0 0 1 1.5 1.5v17a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 20.5v-17A1.5 1.5 0 0 1 3.5 2z"/>
-            <path fill="#FFFFFF" d="M7.5 6.5h4.6c1.8 0 2.9.8 2.9 2.1 0 1-.6 1.8-1.5 2 1.2.3 1.9 1.2 1.9 2.4 0 1.5-1.3 2.5-3.2 2.5H7.5V6.5zm2.4 3.6h2c.7 0 1.1-.4 1.1-1 0-.6-.4-1-1.1-1H9.9v2zm0 3.8h2.3c.8 0 1.3-.4 1.3-1.1s-.5-1.1-1.3-1.1H9.9v2.2z"/>
+            <path fill="#7952B3"
+                d="M3.5 2h17a1.5 1.5 0 0 1 1.5 1.5v17a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 20.5v-17A1.5 1.5 0 0 1 3.5 2z" />
+            <path fill="#FFFFFF"
+                d="M7.5 6.5h4.6c1.8 0 2.9.8 2.9 2.1 0 1-.6 1.8-1.5 2 1.2.3 1.9 1.2 1.9 2.4 0 1.5-1.3 2.5-3.2 2.5H7.5V6.5zm2.4 3.6h2c.7 0 1.1-.4 1.1-1 0-.6-.4-1-1.1-1H9.9v2zm0 3.8h2.3c.8 0 1.3-.4 1.3-1.1s-.5-1.1-1.3-1.1H9.9v2.2z" />
         </symbol>
 
         <!-- Node.js — official green hexagon -->
         <symbol id="icon-nodejs" viewBox="0 0 24 24">
-            <path fill="#339933" d="M12 2l9 5.2v10.4L12 22.8 3 17.6V7.2L12 2z"/>
-            <path fill="#FFFFFF" d="M12 4.4L5.2 8.3v7.8L12 20l6.8-3.9V8.3L12 4.4zm.1 4.2c1.8 0 2.9.9 2.9 2.3v3.7c0 1.4-1.1 2.3-2.9 2.3-1.8 0-2.9-.9-2.9-2.3v-3.7c0-1.4 1.1-2.3 2.9-2.3zm0 1.8c-.8 0-1.2.4-1.2 1v3.2c0 .6.4 1 1.2 1 .8 0 1.2-.4 1.2-1v-3.2c0-.6-.4-1-1.2-1z"/>
+            <path fill="#339933" d="M12 2l9 5.2v10.4L12 22.8 3 17.6V7.2L12 2z" />
+            <path fill="#FFFFFF"
+                d="M12 4.4L5.2 8.3v7.8L12 20l6.8-3.9V8.3L12 4.4zm.1 4.2c1.8 0 2.9.9 2.9 2.3v3.7c0 1.4-1.1 2.3-2.9 2.3-1.8 0-2.9-.9-2.9-2.3v-3.7c0-1.4 1.1-2.3 2.9-2.3zm0 1.8c-.8 0-1.2.4-1.2 1v3.2c0 .6.4 1 1.2 1 .8 0 1.2-.4 1.2-1v-3.2c0-.6-.4-1-1.2-1z" />
         </symbol>
 
         <!-- Express.js — official badge logo -->
         <symbol id="icon-express" viewBox="0 0 24 24">
-            <rect width="24" height="24" rx="4" fill="#181815" stroke="#444" stroke-width="0.8"/>
-            <path fill="#FFFFFF" d="M5.5 15.5l2.8-4.2-2.5-3.8h2.2l1.5 2.5 1.5-2.5h2.2l-2.5 3.8 2.8 4.2h-2.2L11 13.1l-1.8 2.4H5.5zm8.5 0v-8h1.8v3.1c.5-.7 1.2-1.1 2.1-1.1 1.8 0 2.8 1.2 2.8 3.1v2.9h-1.8v-2.8c0-1-.5-1.6-1.4-1.6-.9 0-1.7.6-1.7 1.7v2.7H14z"/>
+            <rect width="24" height="24" rx="4" fill="#181815" stroke="#444" stroke-width="0.8" />
+            <path fill="#FFFFFF"
+                d="M5.5 15.5l2.8-4.2-2.5-3.8h2.2l1.5 2.5 1.5-2.5h2.2l-2.5 3.8 2.8 4.2h-2.2L11 13.1l-1.8 2.4H5.5zm8.5 0v-8h1.8v3.1c.5-.7 1.2-1.1 2.1-1.1 1.8 0 2.8 1.2 2.8 3.1v2.9h-1.8v-2.8c0-1-.5-1.6-1.4-1.6-.9 0-1.7.6-1.7 1.7v2.7H14z" />
         </symbol>
 
         <!-- FastAPI — official teal circle with lightning -->
         <symbol id="icon-fastapi" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="11" fill="#009688"/>
-            <path fill="#FFFFFF" d="M12.5 3L5 13.5h6L10.5 21 19 10.5h-6.5L12.5 3z"/>
+            <circle cx="12" cy="12" r="11" fill="#009688" />
+            <path fill="#FFFFFF" d="M12.5 3L5 13.5h6L10.5 21 19 10.5h-6.5L12.5 3z" />
         </symbol>
 
         <!-- MySQL — official blue & orange dolphin logo -->
         <symbol id="icon-mysql" viewBox="0 0 24 24">
-            <path fill="#00758F" d="M17.5 6.5c-1.2-1.5-2.8-2.3-4.5-2.3-3.6 0-6.5 2.8-6.5 6.5 0 2.2 1.1 4.2 2.8 5.4-.5.8-1.2 1.5-2.1 2 2.4.2 4.5-.6 6-2 3.2-.2 5.8-2.6 5.8-5.8 0-1.4-.5-2.7-1.5-3.8z"/>
-            <path fill="#F29111" d="M16 12c-.5-1.2-1.3-2.1-2.4-2.7.2 1 .1 2.1-.4 3-.5 1-1.4 1.7-2.4 2.1 1.2.7 2.7.9 4.1.4 1.1-.4 1.8-1.4 1.1-2.8z"/>
+            <path fill="#00758F"
+                d="M17.5 6.5c-1.2-1.5-2.8-2.3-4.5-2.3-3.6 0-6.5 2.8-6.5 6.5 0 2.2 1.1 4.2 2.8 5.4-.5.8-1.2 1.5-2.1 2 2.4.2 4.5-.6 6-2 3.2-.2 5.8-2.6 5.8-5.8 0-1.4-.5-2.7-1.5-3.8z" />
+            <path fill="#F29111"
+                d="M16 12c-.5-1.2-1.3-2.1-2.4-2.7.2 1 .1 2.1-.4 3-.5 1-1.4 1.7-2.4 2.1 1.2.7 2.7.9 4.1.4 1.1-.4 1.8-1.4 1.1-2.8z" />
         </symbol>
 
         <!-- PyTorch — official orange-red flame -->
         <symbol id="icon-pytorch" viewBox="0 0 24 24">
-            <path fill="#EE4C2C" d="M13.2 2.2a1 1 0 0 0-1 .3L10 4.8l1.4 1.4 1.5-1.4 5.3 5.3a6.5 6.5 0 1 1-9.2 0l1.4-1.4-3.5-3.5-3.5 3.5a9 9 0 1 0 14.8-3.4L13.2 2.2z"/>
-            <circle cx="17" cy="6" r="1.5" fill="#EE4C2C"/>
+            <path fill="#EE4C2C"
+                d="M13.2 2.2a1 1 0 0 0-1 .3L10 4.8l1.4 1.4 1.5-1.4 5.3 5.3a6.5 6.5 0 1 1-9.2 0l1.4-1.4-3.5-3.5-3.5 3.5a9 9 0 1 0 14.8-3.4L13.2 2.2z" />
+            <circle cx="17" cy="6" r="1.5" fill="#EE4C2C" />
         </symbol>
 
         <!-- Scikit-learn — official blue & orange logo -->
         <symbol id="icon-scikit-learn" viewBox="0 0 24 24">
-            <path fill="#F89939" d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c2.5 0 4.8-.9 6.6-2.5l-2.8-2.8c-1.1.8-2.4 1.3-3.8 1.3-3.9 0-7-3.1-7-7s3.1-7 7-7c1.4 0 2.7.5 3.8 1.3l2.8-2.8C16.8 2.9 14.5 2 12 2z"/>
-            <path fill="#3499CD" d="M17.5 8.5L14.7 11.3c.5.6.8 1.4.8 2.2 0 1.9-1.6 3.5-3.5 3.5-.8 0-1.6-.3-2.2-.8l-2.8 2.8c1.3 1.3 3 2 4.9 2 4.1 0 7.5-3.4 7.5-7.5 0-1.9-.7-3.6-1.9-5z"/>
+            <path fill="#F89939"
+                d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c2.5 0 4.8-.9 6.6-2.5l-2.8-2.8c-1.1.8-2.4 1.3-3.8 1.3-3.9 0-7-3.1-7-7s3.1-7 7-7c1.4 0 2.7.5 3.8 1.3l2.8-2.8C16.8 2.9 14.5 2 12 2z" />
+            <path fill="#3499CD"
+                d="M17.5 8.5L14.7 11.3c.5.6.8 1.4.8 2.2 0 1.9-1.6 3.5-3.5 3.5-.8 0-1.6-.3-2.2-.8l-2.8 2.8c1.3 1.3 3 2 4.9 2 4.1 0 7.5-3.4 7.5-7.5 0-1.9-.7-3.6-1.9-5z" />
         </symbol>
 
         <!-- NumPy — official blue logo -->
         <symbol id="icon-numpy" viewBox="0 0 24 24">
-            <rect width="24" height="24" rx="4" fill="#013243"/>
-            <path fill="#4DABCF" d="M5 6h3.5l5.5 8.5V6H17v12h-3.5L8 9.5V18H5V6z"/>
-            <path fill="#FFFFFF" d="M17.5 16a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/>
+            <rect width="24" height="24" rx="4" fill="#013243" />
+            <path fill="#4DABCF" d="M5 6h3.5l5.5 8.5V6H17v12h-3.5L8 9.5V18H5V6z" />
+            <path fill="#FFFFFF" d="M17.5 16a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" />
         </symbol>
 
         <!-- Git — official orange diamond logo -->
         <symbol id="icon-git" viewBox="0 0 24 24">
-            <path fill="#F05032" d="M22.5 10.7l-9.2-9.2a2.5 2.5 0 0 0-3.5 0l-1.6 1.6 3.1 3.1a2 2 0 0 1 2.5 2.5l3 3a2 2 0 1 1-1.4 1.4l-2.8-2.8v4.5a2 2 0 1 1-2 0v-4.6L7.3 7.3 1.5 13.1a2.5 2.5 0 0 0 0 3.5l9.2 9.2a2.5 2.5 0 0 0 3.5 0l8.3-8.3a2.5 2.5 0 0 0 0-3.5z"/>
-            <path fill="#FFFFFF" d="M12 9.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm5 5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm-7 3a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/>
+            <path fill="#F05032"
+                d="M22.5 10.7l-9.2-9.2a2.5 2.5 0 0 0-3.5 0l-1.6 1.6 3.1 3.1a2 2 0 0 1 2.5 2.5l3 3a2 2 0 1 1-1.4 1.4l-2.8-2.8v4.5a2 2 0 1 1-2 0v-4.6L7.3 7.3 1.5 13.1a2.5 2.5 0 0 0 0 3.5l9.2 9.2a2.5 2.5 0 0 0 3.5 0l8.3-8.3a2.5 2.5 0 0 0 0-3.5z" />
+            <path fill="#FFFFFF"
+                d="M12 9.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm5 5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm-7 3a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z" />
         </symbol>
 
         <!-- GitHub — official mark -->
         <symbol id="icon-github-brand" viewBox="0 0 24 24">
-            <path class="github-fill" fill="#FFFFFF" d="M12 1.5C5.9 1.5 1 6.4 1 12.5c0 4.9 3.2 9 7.6 10.5.6.1.7-.2.7-.5v-2c-3.1.7-3.7-1.5-3.7-1.5-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.2-3-.1-.3-.5-1.4.1-3 0 0 1-.3 3.1 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.1-1.2 3.1-1.2.6 1.6.2 2.7.1 3 .7.8 1.2 1.8 1.2 3 0 4.3-2.6 5.2-5.1 5.5.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5 4.4-1.5 7.6-5.6 7.6-10.5 0-6.1-4.9-11-11-11z"/>
+            <path class="github-fill" fill="#FFFFFF"
+                d="M12 1.5C5.9 1.5 1 6.4 1 12.5c0 4.9 3.2 9 7.6 10.5.6.1.7-.2.7-.5v-2c-3.1.7-3.7-1.5-3.7-1.5-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.2-3-.1-.3-.5-1.4.1-3 0 0 1-.3 3.1 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.1-1.2 3.1-1.2.6 1.6.2 2.7.1 3 .7.8 1.2 1.8 1.2 3 0 4.3-2.6 5.2-5.1 5.5.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5 4.4-1.5 7.6-5.6 7.6-10.5 0-6.1-4.9-11-11-11z" />
         </symbol>
 
         <!-- VS Code — official blue logo -->
         <symbol id="icon-vscode" viewBox="0 0 24 24">
-            <path fill="#0065A9" d="M17.5 2.2l4.8 2.3c.5.2.7.7.7 1.2v12.6c0 .5-.2 1-.7 1.2l-4.8 2.3L8 14.5l-4.7 3.6c-.4.3-1 .2-1.3-.2l-.8-1c-.3-.4-.2-1 .2-1.3L5.5 12 1.4 8.4c-.4-.3-.5-.9-.2-1.3l.8-1c.3-.4.9-.5 1.3-.2L8 9.5l9.5-7.3z"/>
-            <path fill="#007ACC" d="M17.5 2.2l5.5 3.5v12.6l-5.5 3.5-11-9.8 11-9.8z"/>
-            <path fill="#1F9CF0" d="M17.5 6.5l-7 5.5 7 5.5V6.5z"/>
+            <path fill="#0065A9"
+                d="M17.5 2.2l4.8 2.3c.5.2.7.7.7 1.2v12.6c0 .5-.2 1-.7 1.2l-4.8 2.3L8 14.5l-4.7 3.6c-.4.3-1 .2-1.3-.2l-.8-1c-.3-.4-.2-1 .2-1.3L5.5 12 1.4 8.4c-.4-.3-.5-.9-.2-1.3l.8-1c.3-.4.9-.5 1.3-.2L8 9.5l9.5-7.3z" />
+            <path fill="#007ACC" d="M17.5 2.2l5.5 3.5v12.6l-5.5 3.5-11-9.8 11-9.8z" />
+            <path fill="#1F9CF0" d="M17.5 6.5l-7 5.5 7 5.5V6.5z" />
         </symbol>
 
         <!-- Docker — official blue whale & containers -->
         <symbol id="icon-docker" viewBox="0 0 24 24">
-            <path fill="#2496ED" d="M13 5.5h2v2h-2zm-3 0h2v2h-2zm-3 0h2v2H7zm6 3h2v2h-2zm-3 0h2v2h-2zm-3 0h2v2H7zm-3 0h2v2H4zm9 3h2v2h-2zm-3 0h2v2h-2zm-3 0h2v2H7zm-3 0h2v2H4zm17.5.5c-.3-.2-1.5-.3-2.5.3-.5.4-.8 1-1 1.7-1.1-.7-2.6-.9-4-.8H1c-.4 0-.8.3-.9.7-.5 2.5.3 5.4 2.2 7.3C4.2 20 7.4 21 11.5 21c6.5 0 11.3-4.2 12.3-9.9.1-.5-.4-.9-.8-.9z"/>
+            <path fill="#2496ED"
+                d="M13 5.5h2v2h-2zm-3 0h2v2h-2zm-3 0h2v2H7zm6 3h2v2h-2zm-3 0h2v2h-2zm-3 0h2v2H7zm-3 0h2v2H4zm9 3h2v2h-2zm-3 0h2v2h-2zm-3 0h2v2H7zm-3 0h2v2H4zm17.5.5c-.3-.2-1.5-.3-2.5.3-.5.4-.8 1-1 1.7-1.1-.7-2.6-.9-4-.8H1c-.4 0-.8.3-.9.7-.5 2.5.3 5.4 2.2 7.3C4.2 20 7.4 21 11.5 21c6.5 0 11.3-4.2 12.3-9.9.1-.5-.4-.9-.8-.9z" />
         </symbol>
 
         <!-- Vercel — official triangle -->
         <symbol id="icon-vercel" viewBox="0 0 24 24">
-            <path class="vercel-fill" fill="#FFFFFF" d="M12 2L23 21H1L12 2z"/>
+            <path class="vercel-fill" fill="#FFFFFF" d="M12 2L23 21H1L12 2z" />
         </symbol>
 
         <!-- Netlify — official teal geometric logo -->
         <symbol id="icon-netlify" viewBox="0 0 24 24">
-            <path fill="#00C7B7" d="M16.5 6.5l3.2 3.2a1 1 0 0 1 0 1.4L16.5 14.3l-2.2-2.2 2.2-2.2-3.2-3.2 1.4-1.4 1.8 1.2zm-9 0l3.2 3.2-2.2 2.2-2.2-2.2L9.5 6.5l1.4-1.4-1.4-1.4-2 2.8zm0 11l-3.2-3.2a1 1 0 0 1 0-1.4l3.2-3.2 2.2 2.2-2.2 2.2 3.2 3.2-1.4 1.4-1.8-1.2zm9 0l-3.2-3.2 2.2-2.2 2.2 2.2-3.2 3.2-1.4 1.4 1.4 1.4 2-2.8z"/>
+            <path fill="#00C7B7"
+                d="M16.5 6.5l3.2 3.2a1 1 0 0 1 0 1.4L16.5 14.3l-2.2-2.2 2.2-2.2-3.2-3.2 1.4-1.4 1.8 1.2zm-9 0l3.2 3.2-2.2 2.2-2.2-2.2L9.5 6.5l1.4-1.4-1.4-1.4-2 2.8zm0 11l-3.2-3.2a1 1 0 0 1 0-1.4l3.2-3.2 2.2 2.2-2.2 2.2 3.2 3.2-1.4 1.4-1.8-1.2zm9 0l-3.2-3.2 2.2-2.2 2.2 2.2-3.2 3.2-1.4 1.4 1.4 1.4 2-2.8z" />
         </symbol>
     </svg>
 
-    <!-- ================= NAVBAR (CONCEPT 1: FLOATING GLASS CAPSULE) ================= -->
+    <!-- ================= GOOEY NAVBAR (REACT BITS GOOEYNAV COMPONENT) ================= -->
     <header class="header">
 
-        <nav class="navbar">
+        <div class="gooey-nav-wrapper">
 
-            <a href="#home" class="logo">
-                <span class="logo-dot"></span>
-                Sarthak<span>.</span>
-            </a>
-
-            <ul class="nav-links">
-                <li><a href="#home" class="active">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#resume">Resume</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-
-            <div class="nav-actions">
-                <a href="#contact" class="nav-cta">
-                    <span>Let's Talk</span>
-                </a>
-
-                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-                    <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <use href="#icon-moon" />
-                    </svg>
-                </button>
-
-                <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
-                    <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <use href="#icon-menu" />
-                    </svg>
-                </button>
+            <div class="gooey-nav-container" id="mainGooeyNav">
+                <nav>
+                    <ul id="gooeyNavList">
+                        <li class="active"><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#skills">Skills</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="#resume">Resume</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <span class="effect filter" id="gooeyFilter"></span>
+                <span class="effect text" id="gooeyText"></span>
             </div>
 
-        </nav>
+            <!-- Theme Toggle Button -->
+            <button class="gooey-theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <use href="#icon-moon" />
+                </svg>
+            </button>
+
+        </div>
 
     </header>
 
@@ -398,8 +498,10 @@
                 <button class="filter-pill active" data-filter="all" role="tab" aria-selected="true">All</button>
                 <button class="filter-pill" data-filter="languages" role="tab" aria-selected="false">Languages</button>
                 <button class="filter-pill" data-filter="frontend" role="tab" aria-selected="false">Frontend</button>
-                <button class="filter-pill" data-filter="backend" role="tab" aria-selected="false">Backend &amp; APIs</button>
-                <button class="filter-pill" data-filter="devops" role="tab" aria-selected="false">Developer Ecosystem &amp; DevOps</button>
+                <button class="filter-pill" data-filter="backend" role="tab" aria-selected="false">Backend &amp;
+                    APIs</button>
+                <button class="filter-pill" data-filter="devops" role="tab" aria-selected="false">Developer Ecosystem
+                    &amp; DevOps</button>
                 <button class="filter-pill" data-filter="databases" role="tab" aria-selected="false">Databases</button>
                 <button class="filter-pill" data-filter="aiml" role="tab" aria-selected="false">AI / ML</button>
             </div>
@@ -410,7 +512,8 @@
 
                 <div class="skill-card" data-category="languages">
                     <div class="skill-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python logo" loading="lazy" width="32" height="32">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
+                            alt="Python logo" loading="lazy" width="32" height="32">
                     </div>
                     <h3>Python</h3>
                     <p>Writing clean, efficient backend scripts, data pipelines, and automation.</p>
@@ -418,7 +521,8 @@
 
                 <div class="skill-card" data-category="languages">
                     <div class="skill-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript logo" loading="lazy" width="32" height="32">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
+                            alt="JavaScript logo" loading="lazy" width="32" height="32">
                     </div>
                     <h3>JavaScript</h3>
                     <p>Building dynamic, interactive, and responsive web applications.</p>
@@ -426,7 +530,8 @@
 
                 <div class="skill-card" data-category="languages">
                     <div class="skill-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="TypeScript logo" loading="lazy" width="32" height="32">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg"
+                            alt="TypeScript logo" loading="lazy" width="32" height="32">
                     </div>
                     <h3>TypeScript</h3>
                     <p>Developing scalable applications with static type safety and maintainable code.</p>
@@ -434,7 +539,8 @@
 
                 <div class="skill-card" data-category="languages">
                     <div class="skill-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java logo" loading="lazy" width="32" height="32">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg"
+                            alt="Java logo" loading="lazy" width="32" height="32">
                     </div>
                     <h3>Java</h3>
                     <p>Object-oriented programming, robust backend development, and core CS fundamentals.</p>
@@ -442,7 +548,8 @@
 
                 <div class="skill-card" data-category="languages">
                     <div class="skill-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C / C++ logo" loading="lazy" width="32" height="32">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg"
+                            alt="C / C++ logo" loading="lazy" width="32" height="32">
                     </div>
                     <h3>C / C++</h3>
                     <p>High-performance systems programming, data structures, and algorithmic problem solving.</p>
@@ -452,7 +559,8 @@
 
                 <div class="skill-card" data-category="frontend">
                     <div class="skill-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React logo" loading="lazy" width="32" height="32">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"
+                            alt="React logo" loading="lazy" width="32" height="32">
                     </div>
                     <h3>React</h3>
                     <p>Building interactive, component-driven, and scalable user interfaces.</p>
@@ -460,7 +568,8 @@
 
                 <div class="skill-card" data-category="frontend">
                     <div class="skill-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5 logo" loading="lazy" width="32" height="32">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"
+                            alt="HTML5 logo" loading="lazy" width="32" height="32">
                     </div>
                     <h3>HTML5</h3>
                     <p>Crafting semantic, accessible, and SEO-friendly document structures.</p>
@@ -468,7 +577,8 @@
 
                 <div class="skill-card" data-category="frontend">
                     <div class="skill-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3 logo" loading="lazy" width="32" height="32">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"
+                            alt="CSS3 logo" loading="lazy" width="32" height="32">
                     </div>
                     <h3>CSS3</h3>
                     <p>Designing fluid animations, transitions, and responsive layouts.</p>
@@ -476,7 +586,8 @@
 
                 <div class="skill-card" data-category="frontend">
                     <div class="skill-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" alt="Tailwind CSS logo" loading="lazy" width="32" height="32">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg"
+                            alt="Tailwind CSS logo" loading="lazy" width="32" height="32">
                     </div>
                     <h3>Tailwind CSS</h3>
                     <p>Rapidly styling modern UI with utility-first classes and clean consistency.</p>
@@ -484,7 +595,8 @@
 
                 <div class="skill-card" data-category="frontend">
                     <div class="skill-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" alt="Bootstrap logo" loading="lazy" width="32" height="32">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg"
+                            alt="Bootstrap logo" loading="lazy" width="32" height="32">
                     </div>
                     <h3>Bootstrap</h3>
                     <p>Quickly prototyping responsive grid systems and mobile-first components.</p>
@@ -494,7 +606,8 @@
 
                 <div class="skill-card" data-category="backend">
                     <div class="skill-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js logo" loading="lazy" width="32" height="32">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg"
+                            alt="Node.js logo" loading="lazy" width="32" height="32">
                     </div>
                     <h3>Node.js</h3>
                     <p>Scalable server-side runtime for high-concurrency event-driven applications.</p>
@@ -502,7 +615,8 @@
 
                 <div class="skill-card" data-category="backend">
                     <div class="skill-icon dark-tile">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" alt="Express.js logo" loading="lazy" width="32" height="32" class="icon-invert">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg"
+                            alt="Express.js logo" loading="lazy" width="32" height="32" class="icon-invert">
                     </div>
                     <h3>Express.js</h3>
                     <p>Lightweight routing and middleware architecture for building RESTful APIs.</p>
@@ -510,7 +624,8 @@
 
                 <div class="skill-card" data-category="backend">
                     <div class="skill-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg" alt="FastAPI logo" loading="lazy" width="32" height="32">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg"
+                            alt="FastAPI logo" loading="lazy" width="32" height="32">
                     </div>
                     <h3>FastAPI</h3>
                     <p>High-performance, asynchronous REST API development with automatic OpenAPI docs.</p>
@@ -520,7 +635,8 @@
 
                 <div class="skill-card" data-category="devops">
                     <div class="skill-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git logo" loading="lazy" width="32" height="32">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg"
+                            alt="Git logo" loading="lazy" width="32" height="32">
                     </div>
                     <h3>Git</h3>
                     <p>Distributed version control system for tracking changes and managing codebases.</p>
@@ -528,7 +644,8 @@
 
                 <div class="skill-card" data-category="devops">
                     <div class="skill-icon dark-tile">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub logo" loading="lazy" width="32" height="32" class="icon-invert">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg"
+                            alt="GitHub logo" loading="lazy" width="32" height="32" class="icon-invert">
                     </div>
                     <h3>GitHub</h3>
                     <p>Cloud repository hosting, pull requests, issue tracking, and collaborative workflows.</p>
@@ -536,7 +653,8 @@
 
                 <div class="skill-card" data-category="devops">
                     <div class="skill-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="VS Code logo" loading="lazy" width="32" height="32">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg"
+                            alt="VS Code logo" loading="lazy" width="32" height="32">
                     </div>
                     <h3>VS Code</h3>
                     <p>Integrated development environment optimized for efficient coding, debugging, and extensions.</p>
@@ -544,15 +662,18 @@
 
                 <div class="skill-card" data-category="devops">
                     <div class="skill-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker logo" loading="lazy" width="32" height="32">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg"
+                            alt="Docker logo" loading="lazy" width="32" height="32">
                     </div>
                     <h3>Docker</h3>
-                    <p>Containerizing applications to ensure consistency across development and production environments.</p>
+                    <p>Containerizing applications to ensure consistency across development and production environments.
+                    </p>
                 </div>
 
                 <div class="skill-card" data-category="devops">
                     <div class="skill-icon dark-tile">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg" alt="Vercel logo" loading="lazy" width="32" height="32" class="icon-invert">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg"
+                            alt="Vercel logo" loading="lazy" width="32" height="32" class="icon-invert">
                     </div>
                     <h3>Vercel</h3>
                     <p>Cloud platform for continuous deployment, hosting frontend frameworks, and serverless APIs.</p>
@@ -560,7 +681,8 @@
 
                 <div class="skill-card" data-category="devops">
                     <div class="skill-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/netlify/netlify-original.svg" alt="Netlify logo" loading="lazy" width="32" height="32">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/netlify/netlify-original.svg"
+                            alt="Netlify logo" loading="lazy" width="32" height="32">
                     </div>
                     <h3>Netlify</h3>
                     <p>Automated build pipelines, serverless functions, and hosting for modern web applications.</p>
@@ -570,7 +692,8 @@
 
                 <div class="skill-card" data-category="databases">
                     <div class="skill-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL logo" loading="lazy" width="32" height="32">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg"
+                            alt="MySQL logo" loading="lazy" width="32" height="32">
                     </div>
                     <h3>MySQL</h3>
                     <p>Relational database management, complex SQL querying, indexing, and schema design.</p>
@@ -580,7 +703,8 @@
 
                 <div class="skill-card" data-category="aiml">
                     <div class="skill-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg" alt="PyTorch logo" loading="lazy" width="32" height="32">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg"
+                            alt="PyTorch logo" loading="lazy" width="32" height="32">
                     </div>
                     <h3>PyTorch</h3>
                     <p>Building and training deep learning models, neural networks, and research experimentation.</p>
@@ -588,7 +712,8 @@
 
                 <div class="skill-card" data-category="aiml">
                     <div class="skill-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/scikitlearn/scikitlearn-original.svg" alt="Scikit-learn logo" loading="lazy" width="32" height="32">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/scikitlearn/scikitlearn-original.svg"
+                            alt="Scikit-learn logo" loading="lazy" width="32" height="32">
                     </div>
                     <h3>Scikit-learn</h3>
                     <p>Implementing machine learning algorithms for classification, regression, and clustering.</p>
@@ -596,7 +721,8 @@
 
                 <div class="skill-card" data-category="aiml">
                     <div class="skill-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" alt="NumPy logo" loading="lazy" width="32" height="32">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg"
+                            alt="NumPy logo" loading="lazy" width="32" height="32">
                     </div>
                     <h3>NumPy</h3>
                     <p>High-performance numerical computing, matrix operations, and data manipulation.</p>
@@ -786,7 +912,7 @@
                     skills, projects and experience.
                 </p>
 
-                <!-- [EMOJI REPLACED] ðŸ“„ â†’ SVG file icon -->
+                <!-- [EMOJI REPLACED] 📄 → SVG file icon -->
                 <a href="resume.pdf" download class="btn primary-btn btn-with-icon">
                     <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -891,7 +1017,7 @@
 
 
                     <button type="submit" class="btn primary-btn">
-                        Send Message &rarr;
+                        Send Message ’
                     </button>
 
                 </form>
@@ -951,7 +1077,7 @@
 
 
     <!-- Scroll To Top -->
-    <!-- [EMOJI REPLACED] â†‘ â†’ SVG chevron-up icon -->
+    <!-- [EMOJI REPLACED] ↑ → SVG chevron-up icon -->
     <button id="scrollTop" class="scroll-top" aria-label="Scroll to top">
         <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
             stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -959,6 +1085,31 @@
         </svg>
     </button>
 
+    <!-- Thank You Modal -->
+    <div class="modal-backdrop" id="thankYouModal" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <button class="modal-close" id="modalCloseBtn" aria-label="Close modal">&times;</button>
+            <div class="modal-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"/>
+                </svg>
+            </div>
+            <h3>Message Sent Successfully!</h3>
+            <p>Thank you for reaching out. I've received your message and will get back to you shortly.</p>
+            <button class="btn primary-btn" id="modalOkBtn">Got it</button>
+        </div>
+    </div>
+
+    <!-- Cookie & Privacy Consent Banner -->
+    <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Cookie Preferences">
+        <div class="cookie-content">
+            <p>🍪 We use cookies and local storage to remember your theme preferences and analyze traffic.</p>
+            <div class="cookie-actions">
+                <button class="btn cookie-btn-accept" id="cookieAcceptBtn">Accept</button>
+                <button class="btn cookie-btn-decline" id="cookieDeclineBtn">Decline</button>
+            </div>
+        </div>
+    </div>
 
     <!-- JavaScript -->
     <script src="script.js"></script>
