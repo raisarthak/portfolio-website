@@ -13,9 +13,11 @@ menuToggle.addEventListener("click", () => {
     navLinks.classList.toggle("active");
 
     if (navLinks.classList.contains("active")) {
-        menuToggle.textContent = "✕";
+        /* [EMOJI REPLACED] ✕ → SVG close icon */
+        menuToggle.innerHTML = '<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-close"/></svg>';
     } else {
-        menuToggle.textContent = "☰";
+        /* [EMOJI REPLACED] ☰ → SVG menu icon */
+        menuToggle.innerHTML = '<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-menu"/></svg>';
     }
 
 });
@@ -31,7 +33,8 @@ navItems.forEach((item) => {
 
         navLinks.classList.remove("active");
 
-        menuToggle.textContent = "☰";
+        /* [EMOJI REPLACED] ☰ → SVG menu icon */
+        menuToggle.innerHTML = '<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-menu"/></svg>';
 
     });
 
@@ -48,11 +51,13 @@ if (savedTheme === "light") {
 
     document.body.classList.add("light-mode");
 
-    themeToggle.textContent = "☀️";
+    /* [EMOJI REPLACED] ☀️ → SVG sun icon */
+    themeToggle.innerHTML = '<svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-sun"/></svg>';
 
 } else {
 
-    themeToggle.textContent = "🌙";
+    /* [EMOJI REPLACED] 🌙 → SVG moon icon */
+    themeToggle.innerHTML = '<svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-moon"/></svg>';
 
 }
 
@@ -66,7 +71,8 @@ themeToggle.addEventListener("click", () => {
 
     if (isLightMode) {
 
-        themeToggle.textContent = "☀️";
+        /* [EMOJI REPLACED] ☀️ → SVG sun icon */
+        themeToggle.innerHTML = '<svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-sun"/></svg>';
 
         localStorage.setItem(
             "portfolio-theme",
@@ -75,7 +81,8 @@ themeToggle.addEventListener("click", () => {
 
     } else {
 
-        themeToggle.textContent = "🌙";
+        /* [EMOJI REPLACED] 🌙 → SVG moon icon */
+        themeToggle.innerHTML = '<svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#icon-moon"/></svg>';
 
         localStorage.setItem(
             "portfolio-theme",
@@ -93,17 +100,40 @@ const scrollTopButton =
     document.getElementById("scrollTop");
 
 
+const navAnchorLinks =
+    document.querySelectorAll(".nav-links a");
+
+const pageSections =
+    document.querySelectorAll("section[id]");
+
+
 window.addEventListener("scroll", () => {
 
+    /* Scroll to top button */
     if (window.scrollY > 500) {
-
         scrollTopButton.classList.add("show");
-
     } else {
-
         scrollTopButton.classList.remove("show");
-
     }
+
+    /* Active section scroll spy */
+    let currentSectionId = "";
+    const scrollPos = window.scrollY + 160;
+
+    pageSections.forEach((section) => {
+        const top = section.offsetTop;
+        const height = section.offsetHeight;
+        if (scrollPos >= top && scrollPos < top + height) {
+            currentSectionId = section.getAttribute("id");
+        }
+    });
+
+    navAnchorLinks.forEach((link) => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === `#${currentSectionId}`) {
+            link.classList.add("active");
+        }
+    });
 
 });
 
@@ -446,3 +476,46 @@ if (copyright) {
         `© ${new Date().getFullYear()} Sarthak Rai. All Rights Reserved.`;
 
 }
+
+
+/* ================= SKILLS FILTER ================= */
+
+const filterPills =
+    document.querySelectorAll(".filter-pill");
+
+const skillCards =
+    document.querySelectorAll(".skill-card");
+
+
+filterPills.forEach((pill) => {
+
+    pill.addEventListener("click", () => {
+
+        /* Update active pill */
+        filterPills.forEach((p) => {
+            p.classList.remove("active");
+            p.setAttribute("aria-selected", "false");
+        });
+
+        pill.classList.add("active");
+        pill.setAttribute("aria-selected", "true");
+
+        const filter = pill.dataset.filter;
+
+        /* Show/hide cards with animation */
+        skillCards.forEach((card) => {
+
+            if (
+                filter === "all" ||
+                card.dataset.category === filter
+            ) {
+                card.classList.remove("hidden");
+            } else {
+                card.classList.add("hidden");
+            }
+
+        });
+
+    });
+
+});
