@@ -5,15 +5,23 @@
 
 /* ================= PAGE PRELOADER DISMISS ================= */
 
-window.addEventListener("load", () => {
+function dismissPreloader() {
     const preloader = document.getElementById("preloader");
-    if (preloader) {
+    if (preloader && !preloader.classList.contains("fade-out")) {
+        preloader.classList.add("fade-out");
         setTimeout(() => {
-            preloader.classList.add("fade-out");
-            setTimeout(() => preloader.remove(), 700);
-        }, 900);
+            if (preloader.parentNode) preloader.remove();
+        }, 600);
     }
-});
+}
+
+if (document.readyState === "complete") {
+    setTimeout(dismissPreloader, 600);
+} else {
+    window.addEventListener("load", () => setTimeout(dismissPreloader, 600));
+}
+// Absolute fail-safe so preloader never blocks the screen
+setTimeout(dismissPreloader, 1800);
 
 
 /* ================= REACT BITS GOOEYNAV COMPONENT PHYSICS ================= */
