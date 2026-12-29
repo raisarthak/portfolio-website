@@ -15,8 +15,8 @@
   width: fit-content;
   gap: 1rem;
   border-radius: 1rem;
-  background-color: #120F17;
-  border: 1px solid #222;
+  background-color: #1A1916;
+  border: 1px solid #302D27;
   padding: 0 0.5rem 0.5rem;
 }
 
@@ -26,8 +26,8 @@
   align-items: center;
   justify-content: center;
   border-radius: 10px;
-  background-color: #120F17;
-  border: 1px solid #222;
+  background-color: #1A1916;
+  border: 1px solid #302D27;
   box-shadow:
     0 4px 6px -1px rgba(0, 0, 0, 0.1),
     0 2px 4px -1px rgba(0, 0, 0, 0.06);
@@ -48,10 +48,10 @@
   width: fit-content;
   white-space: pre;
   border-radius: 0.375rem;
-  border: 1px solid #222;
-  background-color: #120F17;
+  border: 1px solid #302D27;
+  background-color: #1A1916;
   padding: 0.125rem 0.5rem;
   font-size: 0.75rem;
-  color: #fff;
+  color: #F2F0EA;
   transform: translateX(-50%);
 }

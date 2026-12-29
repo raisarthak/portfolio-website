@@ -8,8 +8,10 @@
     <!-- Primary Meta Tags -->
     <title>Sarthak Rai | Full Stack Developer & Software Engineer</title>
     <meta name="title" content="Sarthak Rai | Full Stack Developer & Software Engineer">
-    <meta name="description" content="Portfolio of Sarthak Rai — Full Stack Developer specializing in responsive React/modern web applications, Node.js/Python backends, and AI/ML solutions.">
-    <meta name="keywords" content="Sarthak Rai, Web Developer, Full Stack Developer, React, JavaScript, Python, Node.js, Portfolio">
+    <meta name="description"
+        content="Portfolio of Sarthak Rai — Full Stack Developer specializing in responsive React/modern web applications, Node.js/Python backends, and AI/ML solutions.">
+    <meta name="keywords"
+        content="Sarthak Rai, Web Developer, Full Stack Developer, React, JavaScript, Python, Node.js, Portfolio">
     <meta name="author" content="Sarthak Rai">
     <meta name="robots" content="index, follow">
 
@@ -24,7 +26,8 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://sarthakrai.dev/">
     <meta property="og:title" content="Sarthak Rai | Full Stack Developer & Software Engineer">
-    <meta property="og:description" content="Explore projects, skills, and experience of Sarthak Rai — Engineering responsive web applications and scalable backends.">
+    <meta property="og:description"
+        content="Explore projects, skills, and experience of Sarthak Rai — Engineering responsive web applications and scalable backends.">
     <meta property="og:image" content="images/profile.png">
     <meta property="og:site_name" content="Sarthak Rai Portfolio">
 
@@ -32,7 +35,8 @@
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://sarthakrai.dev/">
     <meta property="twitter:title" content="Sarthak Rai | Full Stack Developer & Software Engineer">
-    <meta property="twitter:description" content="Explore projects, skills, and experience of Sarthak Rai — Engineering responsive web applications and scalable backends.">
+    <meta property="twitter:description"
+        content="Explore projects, skills, and experience of Sarthak Rai — Engineering responsive web applications and scalable backends.">
     <meta property="twitter:image" content="images/profile.png">
 
     <!-- Structured Data (JSON-LD) for SEO -->
@@ -51,6 +55,13 @@
       "knowsAbout": ["Full Stack Development", "JavaScript", "Python", "React", "Node.js", "MySQL", "AI/ML"]
     }
     </script>
+
+    <!-- Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
 
     <!-- CSS (with cache buster) -->
     <link rel="stylesheet" href="style.css?v=2.2">
@@ -356,6 +367,7 @@
                         <li><a href="#about">About</a></li>
                         <li><a href="#skills">Skills</a></li>
                         <li><a href="#projects">Projects</a></li>
+                        <li><a href="#certifications">Certificates</a></li>
                         <li><a href="#resume">Resume</a></li>
                         <li><a href="#contact">Contact</a></li>
                     </ul>
@@ -380,47 +392,53 @@
     <!-- ================= HOME ================= -->
     <main>
 
-        <section id="home" class="hero">
+        <section id="home" class="hero hero-editorial">
+            <div class="hero-bg-grid" aria-hidden="true"></div>
 
             <div class="hero-content">
+                <div class="hero-meta hero-stagger" style="--h-delay: 0ms;">
+                    <span class="hero-dot" aria-hidden="true"></span>
+                    <span>B.Tech Computer Science Engineering</span>
+                </div>
 
-                <p class="hero-greeting">
-                    Hello, I'm
-                </p>
-
-                <h1>
+                <h1 class="hero-title hero-stagger" style="--h-delay: 80ms;">
                     Sarthak Rai
                 </h1>
 
-                <h2>
-                    I'm a <span>Full Stack Developer</span>
+                <h2 class="hero-role hero-stagger" style="--h-delay: 160ms;">
+                    Aspiring Software Developer <span>/ Full-Stack Developer</span>
                 </h2>
 
-                <p class="hero-description">
-                    I'm a Full Stack Developer and Computer Science Engineering
-                    student passionate about creating modern, responsive and
-                    practical web applications. I enjoy turning ideas into real
-                    digital experiences while continuously learning and improving
-                    my development skills.
+                <p class="hero-description hero-stagger" style="--h-delay: 240ms;">
+                    Building practical, responsive web applications with clean architecture,
+                    thoughtful interfaces, and a focus on continuous problem-solving.
                 </p>
 
-                <div class="hero-buttons">
-
+                <div class="hero-buttons hero-stagger" style="--h-delay: 320ms;">
                     <a href="#projects" class="btn primary-btn">
                         View Projects
                     </a>
-
                     <a href="#contact" class="btn secondary-btn">
                         Contact Me
                     </a>
-
+                    <a href="resume.pdf" class="btn hero-resume-link" target="_blank" rel="noopener noreferrer">
+                        Resume &rarr;
+                    </a>
                 </div>
 
+                <div class="hero-socials hero-stagger" style="--h-delay: 400ms;">
+                    <a href="https://github.com/raisarthakk" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                        GitHub
+                    </a>
+                    <span class="hero-social-sep" aria-hidden="true">/</span>
+                    <a href="https://www.linkedin.com/in/sarthak-rai-202a9a396/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        LinkedIn
+                    </a>
+                </div>
             </div>
 
-            <div class="hero-image">
-
-                <div class="profile-circle">
+            <div class="hero-image hero-stagger" style="--h-delay: 200ms;">
+                <div class="profile-circle hero-profile-frame">
                     <img src="images/profile.png" alt="Sarthak Rai">
                 </div>
 
@@ -486,413 +504,225 @@
 
 
         <!-- ================= SKILLS ================= -->
-        <section id="skills" class="section skills">
+        <section id="skills" class="section skills redesign-section">
+            <div class="section-ambient" aria-hidden="true">
+                <span class="ambient-orb orb-indigo"></span>
+                <span class="ambient-orb orb-cyan"></span>
+            </div>
 
             <div class="section-heading">
                 <p>What I Know</p>
                 <h2>My <span>Skills</span></h2>
             </div>
 
-            <!-- Filter Pills -->
-            <div class="skills-filters" role="tablist" aria-label="Filter skills by category">
-                <button class="filter-pill active" data-filter="all" role="tab" aria-selected="true">All</button>
-                <button class="filter-pill" data-filter="languages" role="tab" aria-selected="false">Languages</button>
-                <button class="filter-pill" data-filter="frontend" role="tab" aria-selected="false">Frontend</button>
-                <button class="filter-pill" data-filter="backend" role="tab" aria-selected="false">Backend &amp;
-                    APIs</button>
-                <button class="filter-pill" data-filter="devops" role="tab" aria-selected="false">Developer Ecosystem
-                    &amp; DevOps</button>
-                <button class="filter-pill" data-filter="databases" role="tab" aria-selected="false">Databases</button>
-                <button class="filter-pill" data-filter="aiml" role="tab" aria-selected="false">AI / ML</button>
+            <div class="skills-bento" id="skillsBento">
+                <!-- Group 1: Frontend & UI -->
+                <article class="bento-card bento-wide" data-stagger="0">
+                    <div class="bento-glow" aria-hidden="true"></div>
+                    <header class="bento-header">
+                        <span class="bento-tag">01 // UI</span>
+                        <h3>Frontend &amp; UI</h3>
+                    </header>
+                    <div class="bento-skills">
+                        <div class="skill-chip" style="--brand: #61DAFB;">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"
+                                alt="React" loading="lazy" width="28" height="28">
+                            <span>React</span>
+                        </div>
+                        <div class="skill-chip" style="--brand: #E34F26;">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"
+                                alt="HTML5" loading="lazy" width="28" height="28">
+                            <span>HTML5</span>
+                        </div>
+                        <div class="skill-chip" style="--brand: #1572B6;">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"
+                                alt="CSS3" loading="lazy" width="28" height="28">
+                            <span>CSS3</span>
+                        </div>
+                        <div class="skill-chip" style="--brand: #38BDF8;">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg"
+                                alt="Tailwind CSS" loading="lazy" width="28" height="28">
+                            <span>Tailwind CSS</span>
+                        </div>
+                        <div class="skill-chip" style="--brand: #7952B3;">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg"
+                                alt="Bootstrap" loading="lazy" width="28" height="28">
+                            <span>Bootstrap</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Group 2: Backend & APIs -->
+                <article class="bento-card bento-tall" data-stagger="1">
+                    <div class="bento-glow" aria-hidden="true"></div>
+                    <header class="bento-header">
+                        <span class="bento-tag">02 // SERVER &amp; ML</span>
+                        <h3>Backend &amp; APIs</h3>
+                    </header>
+                    <div class="bento-skills">
+                        <div class="skill-chip" style="--brand: #68A063;">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg"
+                                alt="Node.js" loading="lazy" width="28" height="28">
+                            <span>Node.js</span>
+                        </div>
+                        <div class="skill-chip" style="--brand: #A1A1AA;">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg"
+                                alt="Express.js" loading="lazy" width="28" height="28" class="icon-invert">
+                            <span>Express.js</span>
+                        </div>
+                        <div class="skill-chip" style="--brand: #009688;">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg"
+                                alt="FastAPI" loading="lazy" width="28" height="28">
+                            <span>FastAPI</span>
+                        </div>
+                        <div class="skill-chip" style="--brand: #EE4C2C;">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg"
+                                alt="PyTorch" loading="lazy" width="28" height="28">
+                            <span>PyTorch</span>
+                        </div>
+                        <div class="skill-chip" style="--brand: #F7931E;">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/scikitlearn/scikitlearn-original.svg"
+                                alt="Scikit-learn" loading="lazy" width="28" height="28">
+                            <span>Scikit-learn</span>
+                        </div>
+                        <div class="skill-chip" style="--brand: #4DABCF;">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg"
+                                alt="NumPy" loading="lazy" width="28" height="28">
+                            <span>NumPy</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Group 3: Databases & Cloud -->
+                <article class="bento-card" data-stagger="2">
+                    <div class="bento-glow" aria-hidden="true"></div>
+                    <header class="bento-header">
+                        <span class="bento-tag">03 // DATA &amp; INFRA</span>
+                        <h3>Databases &amp; Cloud</h3>
+                    </header>
+                    <div class="bento-skills">
+                        <div class="skill-chip" style="--brand: #00758F;">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg"
+                                alt="MySQL" loading="lazy" width="28" height="28">
+                            <span>MySQL</span>
+                        </div>
+                        <div class="skill-chip" style="--brand: #2496ED;">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg"
+                                alt="Docker" loading="lazy" width="28" height="28">
+                            <span>Docker</span>
+                        </div>
+                        <div class="skill-chip" style="--brand: #E4E4E7;">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg"
+                                alt="Vercel" loading="lazy" width="28" height="28" class="icon-invert">
+                            <span>Vercel</span>
+                        </div>
+                        <div class="skill-chip" style="--brand: #00C7B7;">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/netlify/netlify-original.svg"
+                                alt="Netlify" loading="lazy" width="28" height="28">
+                            <span>Netlify</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Group 4: Languages & Tools -->
+                <article class="bento-card bento-wide" data-stagger="3">
+                    <div class="bento-glow" aria-hidden="true"></div>
+                    <header class="bento-header">
+                        <span class="bento-tag">04 // CORE</span>
+                        <h3>Languages &amp; Tools</h3>
+                    </header>
+                    <div class="bento-skills">
+                        <div class="skill-chip" style="--brand: #3776AB;">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
+                                alt="Python" loading="lazy" width="28" height="28">
+                            <span>Python</span>
+                        </div>
+                        <div class="skill-chip" style="--brand: #F7DF1E;">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
+                                alt="JavaScript" loading="lazy" width="28" height="28">
+                            <span>JavaScript</span>
+                        </div>
+                        <div class="skill-chip" style="--brand: #3178C6;">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg"
+                                alt="TypeScript" loading="lazy" width="28" height="28">
+                            <span>TypeScript</span>
+                        </div>
+                        <div class="skill-chip" style="--brand: #ED8B00;">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg"
+                                alt="Java" loading="lazy" width="28" height="28">
+                            <span>Java</span>
+                        </div>
+                        <div class="skill-chip" style="--brand: #00599C;">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg"
+                                alt="C / C++" loading="lazy" width="28" height="28">
+                            <span>C / C++</span>
+                        </div>
+                        <div class="skill-chip" style="--brand: #F05032;">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git"
+                                loading="lazy" width="28" height="28">
+                            <span>Git</span>
+                        </div>
+                        <div class="skill-chip" style="--brand: #E4E4E7;">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg"
+                                alt="GitHub" loading="lazy" width="28" height="28" class="icon-invert">
+                            <span>GitHub</span>
+                        </div>
+                        <div class="skill-chip" style="--brand: #007ACC;">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg"
+                                alt="VS Code" loading="lazy" width="28" height="28">
+                            <span>VS Code</span>
+                        </div>
+                    </div>
+                </article>
             </div>
-
-            <div class="skills-grid">
-
-                <!-- ====== LANGUAGES ====== -->
-
-                <div class="skill-card" data-category="languages">
-                    <div class="skill-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
-                            alt="Python logo" loading="lazy" width="32" height="32">
-                    </div>
-                    <h3>Python</h3>
-                    <p>Writing clean, efficient backend scripts, data pipelines, and automation.</p>
-                </div>
-
-                <div class="skill-card" data-category="languages">
-                    <div class="skill-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
-                            alt="JavaScript logo" loading="lazy" width="32" height="32">
-                    </div>
-                    <h3>JavaScript</h3>
-                    <p>Building dynamic, interactive, and responsive web applications.</p>
-                </div>
-
-                <div class="skill-card" data-category="languages">
-                    <div class="skill-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg"
-                            alt="TypeScript logo" loading="lazy" width="32" height="32">
-                    </div>
-                    <h3>TypeScript</h3>
-                    <p>Developing scalable applications with static type safety and maintainable code.</p>
-                </div>
-
-                <div class="skill-card" data-category="languages">
-                    <div class="skill-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg"
-                            alt="Java logo" loading="lazy" width="32" height="32">
-                    </div>
-                    <h3>Java</h3>
-                    <p>Object-oriented programming, robust backend development, and core CS fundamentals.</p>
-                </div>
-
-                <div class="skill-card" data-category="languages">
-                    <div class="skill-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg"
-                            alt="C / C++ logo" loading="lazy" width="32" height="32">
-                    </div>
-                    <h3>C / C++</h3>
-                    <p>High-performance systems programming, data structures, and algorithmic problem solving.</p>
-                </div>
-
-                <!-- ====== FRONTEND ====== -->
-
-                <div class="skill-card" data-category="frontend">
-                    <div class="skill-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"
-                            alt="React logo" loading="lazy" width="32" height="32">
-                    </div>
-                    <h3>React</h3>
-                    <p>Building interactive, component-driven, and scalable user interfaces.</p>
-                </div>
-
-                <div class="skill-card" data-category="frontend">
-                    <div class="skill-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"
-                            alt="HTML5 logo" loading="lazy" width="32" height="32">
-                    </div>
-                    <h3>HTML5</h3>
-                    <p>Crafting semantic, accessible, and SEO-friendly document structures.</p>
-                </div>
-
-                <div class="skill-card" data-category="frontend">
-                    <div class="skill-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"
-                            alt="CSS3 logo" loading="lazy" width="32" height="32">
-                    </div>
-                    <h3>CSS3</h3>
-                    <p>Designing fluid animations, transitions, and responsive layouts.</p>
-                </div>
-
-                <div class="skill-card" data-category="frontend">
-                    <div class="skill-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg"
-                            alt="Tailwind CSS logo" loading="lazy" width="32" height="32">
-                    </div>
-                    <h3>Tailwind CSS</h3>
-                    <p>Rapidly styling modern UI with utility-first classes and clean consistency.</p>
-                </div>
-
-                <div class="skill-card" data-category="frontend">
-                    <div class="skill-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg"
-                            alt="Bootstrap logo" loading="lazy" width="32" height="32">
-                    </div>
-                    <h3>Bootstrap</h3>
-                    <p>Quickly prototyping responsive grid systems and mobile-first components.</p>
-                </div>
-
-                <!-- ====== BACKEND & APIs ====== -->
-
-                <div class="skill-card" data-category="backend">
-                    <div class="skill-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg"
-                            alt="Node.js logo" loading="lazy" width="32" height="32">
-                    </div>
-                    <h3>Node.js</h3>
-                    <p>Scalable server-side runtime for high-concurrency event-driven applications.</p>
-                </div>
-
-                <div class="skill-card" data-category="backend">
-                    <div class="skill-icon dark-tile">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg"
-                            alt="Express.js logo" loading="lazy" width="32" height="32" class="icon-invert">
-                    </div>
-                    <h3>Express.js</h3>
-                    <p>Lightweight routing and middleware architecture for building RESTful APIs.</p>
-                </div>
-
-                <div class="skill-card" data-category="backend">
-                    <div class="skill-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg"
-                            alt="FastAPI logo" loading="lazy" width="32" height="32">
-                    </div>
-                    <h3>FastAPI</h3>
-                    <p>High-performance, asynchronous REST API development with automatic OpenAPI docs.</p>
-                </div>
-
-                <!-- ====== DEVELOPER ECOSYSTEM & DEVOPS ====== -->
-
-                <div class="skill-card" data-category="devops">
-                    <div class="skill-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg"
-                            alt="Git logo" loading="lazy" width="32" height="32">
-                    </div>
-                    <h3>Git</h3>
-                    <p>Distributed version control system for tracking changes and managing codebases.</p>
-                </div>
-
-                <div class="skill-card" data-category="devops">
-                    <div class="skill-icon dark-tile">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg"
-                            alt="GitHub logo" loading="lazy" width="32" height="32" class="icon-invert">
-                    </div>
-                    <h3>GitHub</h3>
-                    <p>Cloud repository hosting, pull requests, issue tracking, and collaborative workflows.</p>
-                </div>
-
-                <div class="skill-card" data-category="devops">
-                    <div class="skill-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg"
-                            alt="VS Code logo" loading="lazy" width="32" height="32">
-                    </div>
-                    <h3>VS Code</h3>
-                    <p>Integrated development environment optimized for efficient coding, debugging, and extensions.</p>
-                </div>
-
-                <div class="skill-card" data-category="devops">
-                    <div class="skill-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg"
-                            alt="Docker logo" loading="lazy" width="32" height="32">
-                    </div>
-                    <h3>Docker</h3>
-                    <p>Containerizing applications to ensure consistency across development and production environments.
-                    </p>
-                </div>
-
-                <div class="skill-card" data-category="devops">
-                    <div class="skill-icon dark-tile">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg"
-                            alt="Vercel logo" loading="lazy" width="32" height="32" class="icon-invert">
-                    </div>
-                    <h3>Vercel</h3>
-                    <p>Cloud platform for continuous deployment, hosting frontend frameworks, and serverless APIs.</p>
-                </div>
-
-                <div class="skill-card" data-category="devops">
-                    <div class="skill-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/netlify/netlify-original.svg"
-                            alt="Netlify logo" loading="lazy" width="32" height="32">
-                    </div>
-                    <h3>Netlify</h3>
-                    <p>Automated build pipelines, serverless functions, and hosting for modern web applications.</p>
-                </div>
-
-                <!-- ====== DATABASES ====== -->
-
-                <div class="skill-card" data-category="databases">
-                    <div class="skill-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg"
-                            alt="MySQL logo" loading="lazy" width="32" height="32">
-                    </div>
-                    <h3>MySQL</h3>
-                    <p>Relational database management, complex SQL querying, indexing, and schema design.</p>
-                </div>
-
-                <!-- ====== AI / ML & DATA SCIENCE ====== -->
-
-                <div class="skill-card" data-category="aiml">
-                    <div class="skill-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg"
-                            alt="PyTorch logo" loading="lazy" width="32" height="32">
-                    </div>
-                    <h3>PyTorch</h3>
-                    <p>Building and training deep learning models, neural networks, and research experimentation.</p>
-                </div>
-
-                <div class="skill-card" data-category="aiml">
-                    <div class="skill-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/scikitlearn/scikitlearn-original.svg"
-                            alt="Scikit-learn logo" loading="lazy" width="32" height="32">
-                    </div>
-                    <h3>Scikit-learn</h3>
-                    <p>Implementing machine learning algorithms for classification, regression, and clustering.</p>
-                </div>
-
-                <div class="skill-card" data-category="aiml">
-                    <div class="skill-icon">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg"
-                            alt="NumPy logo" loading="lazy" width="32" height="32">
-                    </div>
-                    <h3>NumPy</h3>
-                    <p>High-performance numerical computing, matrix operations, and data manipulation.</p>
-                </div>
-
-            </div>
-
         </section>
 
 
         <!-- ================= PROJECTS ================= -->
-        <section id="projects" class="section projects">
+        <section id="projects" class="section projects redesign-section">
+            <div class="section-ambient" aria-hidden="true">
+                <span class="ambient-orb orb-purple"></span>
+                <span class="ambient-orb orb-indigo"></span>
+            </div>
 
             <div class="section-heading">
                 <p>My Recent Work</p>
                 <h2>My <span>Projects</span></h2>
             </div>
 
-            <div class="projects-grid">
+            <div class="proj-gallery-wrapper" id="projectGallery" tabindex="0" aria-label="Projects 3D circular gallery">
+                <button class="cert-nav proj-nav-prev" id="projPrev" aria-label="Previous project">&#8592;</button>
+                <div class="proj-gallery-stage">
+                    <div class="proj-gallery-ring" id="projRing"></div>
+                </div>
+                <button class="cert-nav proj-nav-next" id="projNext" aria-label="Next project">&#8594;</button>
+            </div>
 
-                <!-- ================= DIGITAL KRISHI ================= -->
-
-                <article class="project-card">
-
-                    <div class="project-image">
-
-                        <img src="images/project1.png" alt="Digital Krishi project">
-
-                    </div>
-
-                    <div class="project-content">
-
-                        <span class="project-number">
-                            01
-                        </span>
-
-                        <h3>Digital Krishi</h3>
-
-                        <p>
-                            A digital agriculture platform designed to
-                            connect technology with everyday farming needs.
-                            It aims to provide accessible agricultural
-                            information and useful resources through a
-                            simple digital experience.
-                        </p>
-
-                        <div class="project-tech">
-
-                            <span>HTML</span>
-                            <span>CSS</span>
-                            <span>JavaScript</span>
-
-                        </div>
-
-                        <div class="project-actions">
-
-                            <a href="#" class="project-link">
-                                Live Demo â†’
-                            </a>
-
-                            <a href="#" class="project-link">
-                                GitHub â†’
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                </article>
+            <div class="proj-details glass-card" id="projDetails" aria-live="polite"></div>
+        </section>
 
 
-                <!-- ================= CRICVAULT ================= -->
+        <!-- ================= CERTIFICATIONS ================= -->
+        <section id="certifications" class="section certifications redesign-section">
+            <div class="section-ambient" aria-hidden="true">
+                <span class="ambient-orb orb-cyan"></span>
+                <span class="ambient-orb orb-purple"></span>
+            </div>
 
-                <article class="project-card">
+            <div class="section-heading">
+                <p>Proof of learning, skills, and continuous growth.</p>
+                <h2>My <span>Certifications</span></h2>
+            </div>
 
-                    <div class="project-image">
+            <div class="cert-carousel-wrapper" id="certCarousel" tabindex="0" aria-label="Certifications 3D carousel">
+                <button class="cert-nav cert-prev" id="certPrev" aria-label="Previous certificate">&#8592;</button>
+                <div class="cert-stage">
+                    <div class="cert-track" id="certTrack"></div>
+                </div>
+                <button class="cert-nav cert-next" id="certNext" aria-label="Next certificate">&#8594;</button>
+            </div>
 
-                        <img src="images/project2.png" alt="CricVault cricket project">
-
-                    </div>
-
-                    <div class="project-content">
-
-                        <span class="project-number">
-                            02
-                        </span>
-
-                        <h3>CricVault</h3>
-
-                        <p>
-                            A cricket-focused web application designed
-                            to organize and present cricket information
-                            through an engaging, interactive and
-                            easy-to-navigate interface.
-                        </p>
-
-                        <div class="project-tech">
-
-                            <span>HTML</span>
-                            <span>CSS</span>
-                            <span>JavaScript</span>
-
-                        </div>
-
-                        <div class="project-actions">
-
-                            <a href="#" class="project-link">
-                                Live Demo â†’
-                            </a>
-
-                            <a href="#" class="project-link">
-                                GitHub â†’
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                </article>
-
-
-                <!-- ================= CLASSSCHED ================= -->
-
-                <article class="project-card">
-
-                    <div class="project-image">
-
-                        <img src="images/project3.png" alt="ClassSched academic scheduling project">
-
-                    </div>
-
-                    <div class="project-content">
-
-                        <span class="project-number">
-                            03
-                        </span>
-
-                        <h3>ClassSched</h3>
-
-                        <p>
-                            A smart academic scheduling application
-                            designed to simplify timetable management
-                            and help students organize their academic
-                            schedules efficiently.
-                        </p>
-
-                        <div class="project-tech">
-
-                            <span>HTML</span>
-                            <span>CSS</span>
-                            <span>JavaScript</span>
-
-                        </div>
-
-                        <div class="project-actions">
-
-                            <a href="#" class="project-link">
-                                Live Demo â†’
-                            </a>
-
-                            <a href="#" class="project-link">
-                                GitHub â†’
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                </article>
-
+            <div class="cert-details glass-card" id="certDetails" aria-live="polite"></div>
         </section>
 
 
@@ -972,7 +802,7 @@
                                 <use href="#icon-github" />
                             </svg></span>
                         <p><a href="https://github.com/raisarthak" target="_blank" rel="noopener noreferrer">
-                                github.com/raisarthakk
+                                github.com/raisarthak
                             </a></p>
                     </div>
 
@@ -993,34 +823,28 @@
 
 
                 </div>
-                <form id="contactForm" class="contact-form">
+                <div class="electric-border-box" id="electricContactBox">
+                    <canvas class="electric-border-canvas" id="electricBorderCanvas" aria-hidden="true"></canvas>
+                    <form id="contactForm" class="contact-form chat-box-form">
+                        <div class="chat-greeting-bubble">
+                            Thanks for stopping by! 👋 I’m open to software engineering opportunities. Leave me a
+                            message and let’s talk.
+                        </div>
 
-                    <div class="input-group">
+                        <div class="input-group">
+                            <input type="text" id="name" name="name" placeholder="Your Name" required>
+                        </div>
 
-                        <input type="text" id="name" name="name" placeholder="Your Name" required>
+                        <div class="input-group">
+                            <textarea id="message" name="message" rows="5" placeholder="Your Message"
+                                required></textarea>
+                        </div>
 
-                    </div>
-
-
-                    <div class="input-group">
-
-                        <input type="email" id="email" name="email" placeholder="Your Email" required>
-
-                    </div>
-
-
-                    <div class="input-group">
-
-                        <textarea id="message" name="message" rows="6" placeholder="Your Message" required></textarea>
-
-                    </div>
-
-
-                    <button type="submit" class="btn primary-btn">
-                        Send Message ’
-                    </button>
-
-                </form>
+                        <button type="submit" class="btn primary-btn">
+                            Send message
+                        </button>
+                    </form>
+                </div>
 
 
 
@@ -1047,7 +871,7 @@
 
             <div class="social-links">
 
-                <a href="https://github.com/raisarthakk" target="_blank" rel="noopener noreferrer">
+                <a href="https://github.com/raisarthak" target="_blank" rel="noopener noreferrer">
                     GitHub
                 </a>
 
@@ -1064,7 +888,7 @@
             <div class="copyright">
 
                 <p>
-                    Â© 2026 Sarthak Rai. All rights reserved.
+                    © 2026 Sarthak Rai. All rights reserved.
                 </p>
 
             </div>
@@ -1090,8 +914,9 @@
         <div class="modal-card">
             <button class="modal-close" id="modalCloseBtn" aria-label="Close modal">&times;</button>
             <div class="modal-icon">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="20 6 9 17 4 12"/>
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
                 </svg>
             </div>
             <h3>Message Sent Successfully!</h3>
@@ -1113,6 +938,145 @@
 
     <!-- JavaScript (with cache buster) -->
     <script src="script.js?v=2.2"></script>
+    <script>
+        (() => {
+            const PINNED = []; // write the names of up to 3 projects to pin
+            const myProjects = [
+                {
+                    name: "WeatherWave",
+                    about: "A responsive weather dashboard for searching locations and viewing current weather conditions, including temperature, humidity, and wind information.",
+                    tech: ["HTML", "CSS", "JavaScript", "Vite", "OpenWeather API"],
+                    image: "",
+                    live: "https://raisarthak.github.io/WeatherWave/",
+                    code: "https://github.com/raisarthak/WeatherWave"
+                },
+                {
+                    name: "E-commerce Customer Behaviour Analysis",
+                    about: "An end-to-end analytics project that analyses historical Online Retail transactions to uncover revenue trends, product and geographic performance, customer purchasing behaviour, and RFM-based customer segments.",
+                    tech: ["Python", "Pandas", "NumPy", "Matplotlib", "React", "FastAPI", "Tailwind CSS", "Streamlit"],
+                    image: "",
+                    live: "https://ecommerce-customer-behaviour-analys.vercel.app/",
+                    code: "https://github.com/raisarthak/ecommerce-customer-behaviour-analysis"
+                }
+            ];
+
+            const gallery = document.getElementById("projectGallery");
+            const ring = document.getElementById("projRing");
+            const details = document.getElementById("projDetails");
+            const prevBtn = document.getElementById("projPrev");
+            const nextBtn = document.getElementById("projNext");
+            if (!gallery || !ring || !details || myProjects.length === 0) return;
+
+            const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            const total = myProjects.length;
+            const stepAngle = 360 / total;
+            let activeIndex = 0;
+            let currentAngle = 0;
+
+            ring.innerHTML = myProjects.map((proj, i) => {
+                const thumb = proj.image
+                    ? `<img src="${proj.image}" alt="${proj.name}" loading="lazy">`
+                    : `<div class="project-cover-fallback"><span>${proj.name}</span></div>`;
+                return `
+                    <article class="proj-ring-card" data-index="${i}" role="button" tabindex="0" aria-label="${proj.name}">
+                        <div class="project-thumb">${thumb}</div>
+                        <div class="proj-ring-label">
+                            <h4>${proj.name}</h4>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+
+            const cards = Array.from(ring.querySelectorAll(".proj-ring-card"));
+
+            function getRadius() {
+                if (window.innerWidth <= 600) return 155;
+                if (window.innerWidth <= 900) return 210;
+                return 260;
+            }
+
+            function renderGallery() {
+                const radius = getRadius();
+                ring.style.transform = `translateZ(${-radius}px) rotateY(${currentAngle}deg)`;
+
+                cards.forEach((card, i) => {
+                    const angle = i * stepAngle;
+                    const isFocused = i === activeIndex;
+                    card.classList.toggle("is-focused", isFocused);
+                    card.style.transform = `rotateY(${angle}deg) translateZ(${radius}px) scale(${isFocused ? 1.04 : 0.86})`;
+                    card.style.opacity = isFocused ? "1" : "0.62";
+                });
+
+                const proj = myProjects[activeIndex];
+                const liveBtn = proj.live ? `<a href="${proj.live}" class="project-btn project-btn-primary" target="_blank" rel="noopener noreferrer">Live Demo</a>` : "";
+                const codeBtn = proj.code ? `<a href="${proj.code}" class="project-btn project-btn-secondary" target="_blank" rel="noopener noreferrer">Source Code</a>` : "";
+                const actions = (liveBtn || codeBtn) ? `<div class="project-actions">${liveBtn}${codeBtn}</div>` : "";
+
+                details.innerHTML = `
+                    <div class="proj-details-head">
+                        <h3>${proj.name}</h3>
+                        <span class="proj-counter">${activeIndex + 1} / ${total}</span>
+                    </div>
+                    <p class="proj-details-about">${proj.about || ""}</p>
+                    <div class="project-tags">${(proj.tech || []).map((t) => `<span>${t}</span>`).join("")}</div>
+                    ${actions}
+                `;
+            }
+
+            function goTo(index) {
+                const next = ((index % total) + total) % total;
+                let diff = next - activeIndex;
+                if (diff > total / 2) diff -= total;
+                if (diff < -total / 2) diff += total;
+                activeIndex = next;
+                currentAngle -= diff * stepAngle;
+                renderGallery();
+            }
+
+            cards.forEach((card, i) => {
+                card.addEventListener("click", () => goTo(i));
+                card.addEventListener("keydown", (e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        goTo(i);
+                    }
+                });
+            });
+
+            if (prevBtn) prevBtn.addEventListener("click", () => goTo(activeIndex - 1));
+            if (nextBtn) nextBtn.addEventListener("click", () => goTo(activeIndex + 1));
+
+            gallery.addEventListener("keydown", (e) => {
+                if (e.key === "ArrowLeft") goTo(activeIndex - 1);
+                if (e.key === "ArrowRight") goTo(activeIndex + 1);
+            });
+
+            // Mouse drag & touch swipe rotation
+            let dragStartX = 0;
+            let isDragging = false;
+
+            gallery.addEventListener("pointerdown", (e) => {
+                if (e.target.closest("button, a")) return;
+                isDragging = true;
+                dragStartX = e.clientX;
+                gallery.classList.add("is-dragging");
+            });
+
+            window.addEventListener("pointerup", (e) => {
+                if (!isDragging) return;
+                isDragging = false;
+                gallery.classList.remove("is-dragging");
+                const dx = e.clientX - dragStartX;
+                if (Math.abs(dx) > 36) {
+                    goTo(dx < 0 ? activeIndex + 1 : activeIndex - 1);
+                }
+            });
+
+            window.addEventListener("resize", renderGallery);
+            if (prefersReducedMotion) ring.style.transition = "none";
+            renderGallery();
+        })();
+    </script>
 
 </body>
 

@@ -82,7 +82,7 @@ const makeNavbarParticles = (element) => {
             particle.style.setProperty("--end-y", `${p.end[1]}px`);
             particle.style.setProperty("--time", `${p.time}ms`);
             particle.style.setProperty("--scale", `${p.scale}`);
-            particle.style.setProperty("--color", `var(--color-${p.color}, #ff2a85)`);
+            particle.style.setProperty("--color", `var(--color-${p.color}, #E6A84B)`);
             particle.style.setProperty("--rotate", `${p.rotate}deg`);
 
             point.classList.add("point");
@@ -222,8 +222,9 @@ const navHrefMap = {
     about: 1,
     skills: 2,
     projects: 3,
-    resume: 4,
-    contact: 5
+    certifications: 4,
+    resume: 5,
+    contact: 6
 };
 
 window.addEventListener("scroll", () => {
@@ -269,7 +270,7 @@ if (scrollTopButton) {
 /* ================= SCROLL REVEAL ANIMATION ================= */
 
 const revealElements = document.querySelectorAll(
-    ".section-heading, .about-text, .about-info, .skill-card, .project-card, .resume-content, .contact-info, .contact-form, .faq-item"
+    ".section-heading, .about-text, .about-info, .resume-content, .contact-info, .contact-form, .faq-item"
 );
 
 const revealObserver = new IntersectionObserver(
@@ -346,85 +347,6 @@ if (copyright) {
 }
 
 
-/* ================= SKILLS FILTER WITH REACT BITS GOOEY PARTICLES ================= */
-
-const filterPills = document.querySelectorAll(".filter-pill");
-const skillCards = document.querySelectorAll(".skill-card");
-
-const gooeyColors = ["#ff2a85", "#ff70a6", "#a855f7", "#00f2fe", "#ff2a85"];
-
-function triggerGooeyParticles(element) {
-    const particleCount = 14;
-    const timeVariance = 300;
-    const animationTime = 500;
-    const noise = (n = 1) => n / 2 - Math.random() * n;
-
-    const getXY = (distance, pointIndex, totalPoints) => {
-        const angle = ((360 + noise(8)) / totalPoints) * pointIndex * (Math.PI / 180);
-        return [distance * Math.cos(angle), distance * Math.sin(angle)];
-    };
-
-    for (let i = 0; i < particleCount; i++) {
-        const t = animationTime * 1.8 + noise(timeVariance * 2);
-        const start = getXY(65, particleCount - i, particleCount);
-        const end = getXY(12 + noise(7), particleCount - i, particleCount);
-        const color = gooeyColors[Math.floor(Math.random() * gooeyColors.length)];
-        const scale = 0.9 + Math.random() * 0.4;
-        const rotate = noise(10) * 10;
-
-        const particle = document.createElement("span");
-        const point = document.createElement("span");
-        particle.className = "gooey-particle";
-        particle.style.setProperty("--start-x", `${start[0]}px`);
-        particle.style.setProperty("--start-y", `${start[1]}px`);
-        particle.style.setProperty("--end-x", `${end[0]}px`);
-        particle.style.setProperty("--end-y", `${end[1]}px`);
-        particle.style.setProperty("--time", `${t}ms`);
-        particle.style.setProperty("--scale", `${scale}`);
-        particle.style.setProperty("--color", color);
-        particle.style.setProperty("--rotate", `${rotate}deg`);
-
-        point.className = "gooey-point";
-        point.style.backgroundColor = color;
-        particle.appendChild(point);
-        element.appendChild(particle);
-
-        setTimeout(() => {
-            if (particle.parentNode === element) {
-                element.removeChild(particle);
-            }
-        }, t);
-    }
-}
-
-filterPills.forEach((pill) => {
-    pill.addEventListener("click", () => {
-        if (pill.classList.contains("active")) return;
-
-        filterPills.forEach((p) => {
-            p.classList.remove("active");
-            p.setAttribute("aria-selected", "false");
-        });
-
-        pill.classList.add("active");
-        pill.setAttribute("aria-selected", "true");
-
-        // Fire React Bits Gooey particle explosion
-        triggerGooeyParticles(pill);
-
-        const filter = pill.dataset.filter;
-
-        skillCards.forEach((card) => {
-            if (filter === "all" || card.dataset.category === filter) {
-                card.classList.remove("hidden");
-            } else {
-                card.classList.add("hidden");
-            }
-        });
-    });
-});
-
-
 /* ================= THANK YOU MODAL & CONTACT SUBMISSION ================= */
 
 const contactForm = document.getElementById("contactForm");
@@ -449,54 +371,23 @@ function closeThankYouModal() {
 }
 
 if (contactForm) {
-    contactForm.addEventListener("submit", async (e) => {
+    contactForm.addEventListener("submit", (e) => {
         e.preventDefault();
 
         const nameInput = document.getElementById("name");
-        const emailInput = document.getElementById("email");
         const messageInput = document.getElementById("message");
 
         const name = nameInput ? nameInput.value.trim() : "";
-        const email = emailInput ? emailInput.value.trim() : "";
         const message = messageInput ? messageInput.value.trim() : "";
 
-        if (!name || !email || !message) {
-            alert("Please fill in all fields.");
+        if (!name || !message) {
+            alert("Please fill in your name and message.");
             return;
         }
 
-        const submitBtn = contactForm.querySelector("button[type='submit']");
-        if (submitBtn) {
-            submitBtn.disabled = true;
-            submitBtn.textContent = "Sending...";
-        }
-
-        try {
-            const formData = new FormData(contactForm);
-            const response = await fetch("https://formspree.io/f/xaewlakw", {
-                method: "POST",
-                body: formData,
-                headers: { Accept: "application/json" }
-            });
-
-            if (response.ok) {
-                contactForm.reset();
-                openThankYouModal();
-                logAnalyticsEvent("contact_form_submit", { name, email, status: "success" });
-            } else {
-                alert("Something went wrong. Please try again.");
-            }
-        } catch (error) {
-            // Fallback for offline/local test
-            contactForm.reset();
-            openThankYouModal();
-            logAnalyticsEvent("contact_form_submit", { name, email, status: "local_success" });
-        } finally {
-            if (submitBtn) {
-                submitBtn.disabled = false;
-                submitBtn.textContent = "Send Message →";
-            }
-        }
+        const subject = encodeURIComponent(`Portfolio Message from ${name}`);
+        const body = encodeURIComponent(`Hi Sarthak,\n\n${message}\n\nBest,\n${name}`);
+        window.location.href = `mailto:sarthakrai610@gmail.com?subject=${subject}&body=${body}`;
     });
 }
 
@@ -553,6 +444,7 @@ const sectionTitles = {
     about: "About Me | Sarthak Rai",
     skills: "Skills & Technologies | Sarthak Rai",
     projects: "Featured Projects | Sarthak Rai",
+    certifications: "Certifications | Sarthak Rai",
     resume: "Resume & Experience | Sarthak Rai",
     contact: "Get in Touch | Sarthak Rai"
 };
@@ -587,3 +479,452 @@ function logAnalyticsEvent(eventName, eventParams = {}) {
         window.plausible(eventName, { props: eventParams });
     }
 }
+
+
+/* ==========================================================================
+   REDESIGNED SECTIONS: SKILLS BENTO, PROJECTS 3D TILT, CERTIFICATES CAROUSEL
+   ========================================================================== */
+
+(() => {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* ---------------- 1. STAGGERED ENTRANCE ---------------- */
+    const staggerEls = document.querySelectorAll(".redesign-section [data-stagger]");
+    if (staggerEls.length) {
+        if (prefersReducedMotion) {
+            staggerEls.forEach((el) => el.classList.add("is-visible"));
+        } else {
+            const staggerObserver = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            const idx = entry.target.getAttribute("data-stagger") || "0";
+                            entry.target.style.setProperty("--stagger-i", idx);
+                            entry.target.classList.add("is-visible");
+                            staggerObserver.unobserve(entry.target);
+                        }
+                    });
+                },
+                { threshold: 0.12 }
+            );
+            staggerEls.forEach((el) => staggerObserver.observe(el));
+        }
+    }
+
+    /* ---------------- 2. SKILLS BENTO CURSOR GLOW ---------------- */
+    const bentoCards = document.querySelectorAll(".bento-card");
+    bentoCards.forEach((card) => {
+        card.addEventListener("pointermove", (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width) * 100;
+            const y = ((e.clientY - rect.top) / rect.height) * 100;
+            card.style.setProperty("--mx", `${x}%`);
+            card.style.setProperty("--my", `${y}%`);
+        });
+    });
+
+    /* ---------------- 3. PROJECTS DATA (myProjects) & 3D TILT ---------------- */
+    // Add project objects here when ready:
+    // { name, about, tech: [], image, live, code, pin: false }
+    const myProjects = [];
+
+    const projectsGrid = document.getElementById("projectsGrid");
+    if (projectsGrid) {
+        if (myProjects.length === 0) {
+            projectsGrid.innerHTML = `
+                <article class="glass-card project-coming-soon" data-stagger="0">
+                    <span class="coming-badge">PROJECTS // QUEUED</span>
+                    <h3>Coming Soon</h3>
+                    <p>New full-stack and AI/ML projects are currently being prepared and will be published here shortly.</p>
+                </article>
+            `;
+            const cs = projectsGrid.querySelector("[data-stagger]");
+            if (cs) cs.classList.add("is-visible");
+        } else {
+            const featured = myProjects.filter((p) => p.pin === true).slice(0, 3);
+            const featuredSet = new Set(featured);
+            const others = myProjects.filter((p) => !featuredSet.has(p));
+
+            const renderCard = (proj, i, isPinned) => {
+                const thumb = proj.image
+                    ? `<img src="${proj.image}" alt="${proj.name}" loading="lazy">`
+                    : `<div class="project-cover-fallback"><span>${proj.name}</span></div>`;
+
+                const pinBadge = isPinned
+                    ? `<span class="project-badge project-pin-badge">Pinned</span>`
+                    : "";
+
+                const liveBtn = proj.live
+                    ? `<a href="${proj.live}" class="project-btn project-btn-primary" target="_blank" rel="noopener noreferrer">Live Demo</a>`
+                    : "";
+
+                const codeBtn = proj.code
+                    ? `<a href="${proj.code}" class="project-btn project-btn-secondary" target="_blank" rel="noopener noreferrer">Source Code</a>`
+                    : "";
+
+                const actions = (liveBtn || codeBtn)
+                    ? `<div class="project-actions">${liveBtn}${codeBtn}</div>`
+                    : "";
+
+                return `
+                    <article class="project-card" data-stagger="${i}">
+                        <div class="project-glow" aria-hidden="true"></div>
+                        <div class="project-thumb">
+                            ${thumb}
+                            ${pinBadge}
+                        </div>
+                        <div class="project-body">
+                            <h3>${proj.name}</h3>
+                            <p class="project-desc">${proj.about || ""}</p>
+                            <div class="project-tags">
+                                ${(proj.tech || []).map((t) => `<span>${t}</span>`).join("")}
+                            </div>
+                            ${actions}
+                        </div>
+                    </article>
+                `;
+            };
+
+            let html = "";
+            if (featured.length > 0) {
+                html += `<h3 class="projects-group-heading">Featured projects</h3>`;
+                html += featured.map((p, i) => renderCard(p, i, true)).join("");
+            }
+            if (others.length > 0) {
+                html += `<h3 class="projects-group-heading">All projects</h3>`;
+                html += others.map((p, i) => renderCard(p, featured.length + i, false)).join("");
+            }
+
+            projectsGrid.innerHTML = html;
+
+            projectsGrid.querySelectorAll(".project-card").forEach((card) => {
+                card.classList.add("is-visible");
+                card.addEventListener("pointermove", (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = ((e.clientX - rect.left) / rect.width) * 100;
+                    const y = ((e.clientY - rect.top) / rect.height) * 100;
+                    card.style.setProperty("--mx", `${x}%`);
+                    card.style.setProperty("--my", `${y}%`);
+
+                    if (!prefersReducedMotion && window.matchMedia("(hover: hover)").matches) {
+                        const px = (e.clientX - rect.left) / rect.width - 0.5;
+                        const py = (e.clientY - rect.top) / rect.height - 0.5;
+                        card.style.transform = `perspective(900px) rotateX(${(-py * 8).toFixed(2)}deg) rotateY(${(px * 8).toFixed(2)}deg) translateY(-4px)`;
+                    }
+                });
+                card.addEventListener("pointerleave", () => {
+                    card.style.transform = "";
+                });
+            });
+        }
+    }
+
+    /* ---------------- 4. CERTIFICATES 3D CURVED CAROUSEL ---------------- */
+    const CERTIFICATES = [
+        {
+            title: "Coming Soon",
+            issuer: "Verified Credentials",
+            date: "TBA",
+            skills: ["In Progress"],
+            description: "Upcoming certifications and verified credentials will be showcased here.",
+            url: ""
+        },
+        {
+            title: "Coming Soon",
+            issuer: "Cloud & Backend",
+            date: "TBA",
+            skills: ["In Progress"],
+            description: "Cloud architecture and backend engineering certifications are on the way.",
+            url: ""
+        },
+        {
+            title: "Coming Soon",
+            issuer: "AI & Machine Learning",
+            date: "TBA",
+            skills: ["In Progress"],
+            description: "Machine learning and deep learning specializations will be added here.",
+            url: ""
+        }
+    ];
+
+    const certCarousel = document.getElementById("certCarousel");
+    const certTrack = document.getElementById("certTrack");
+    const certDetails = document.getElementById("certDetails");
+    const certPrev = document.getElementById("certPrev");
+    const certNext = document.getElementById("certNext");
+
+    if (certCarousel && certTrack && certDetails && CERTIFICATES.length > 0) {
+        let activeIndex = 0;
+
+        certTrack.innerHTML = CERTIFICATES.map((cert, i) => `
+            <div class="cert-slide" data-index="${i}" role="button" tabindex="0" aria-label="${cert.title}">
+                ${cert.image
+                    ? `<img src="${cert.image}" alt="${cert.title}" loading="lazy">`
+                    : `<span class="cert-placeholder-pill">${cert.date}</span>
+                       <h4>${cert.title}</h4>
+                       <p>${cert.issuer}</p>`
+                }
+            </div>
+        `).join("");
+
+        const slides = Array.from(certTrack.querySelectorAll(".cert-slide"));
+
+        function renderCarousel() {
+            const total = slides.length;
+            slides.forEach((slide, i) => {
+                let offset = i - activeIndex;
+                if (offset > total / 2) offset -= total;
+                if (offset < -total / 2) offset += total;
+
+                const absOffset = Math.abs(offset);
+                const isCenter = offset === 0;
+                const translateX = offset * 240;
+                const translateZ = -absOffset * 130;
+                const rotateY = offset * -24;
+                const scale = isCenter ? 1 : Math.max(0.75, 1 - absOffset * 0.14);
+                const opacity = absOffset > 2 ? 0 : Math.max(0.25, 1 - absOffset * 0.35);
+
+                slide.classList.toggle("is-center", isCenter);
+                slide.style.zIndex = String(10 - absOffset);
+                slide.style.opacity = String(opacity);
+                slide.style.transform = `translate(-50%, -50%) translateX(${translateX}px) translateZ(${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`;
+            });
+
+            const current = CERTIFICATES[activeIndex];
+            const hasUrl = Boolean(current.url);
+            certDetails.innerHTML = `
+                <div class="cert-details-top">
+                    <h3>${current.title}</h3>
+                    <span class="cert-meta-date">${current.date}</span>
+                </div>
+                <p class="cert-meta-issuer">${current.issuer}</p>
+                <p class="cert-meta-desc">${current.description}</p>
+                <div class="cert-meta-skills">
+                    ${(current.skills || []).map((s) => `<span>${s}</span>`).join("")}
+                </div>
+                <a href="${hasUrl ? current.url : "#"}" class="cert-view-btn" ${hasUrl ? 'target="_blank" rel="noopener noreferrer"' : 'aria-disabled="true"'}>
+                    View certificate &rarr;
+                </a>
+            `;
+        }
+
+        function goTo(index) {
+            activeIndex = (index + CERTIFICATES.length) % CERTIFICATES.length;
+            renderCarousel();
+        }
+
+        slides.forEach((slide, i) => {
+            slide.addEventListener("click", () => goTo(i));
+            slide.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    goTo(i);
+                }
+            });
+        });
+
+        if (certPrev) certPrev.addEventListener("click", () => goTo(activeIndex - 1));
+        if (certNext) certNext.addEventListener("click", () => goTo(activeIndex + 1));
+
+        certCarousel.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowLeft") goTo(activeIndex - 1);
+            if (e.key === "ArrowRight") goTo(activeIndex + 1);
+        });
+
+        // Touch swipe support
+        let touchStartX = 0;
+        certCarousel.addEventListener("touchstart", (e) => {
+            touchStartX = e.changedTouches[0].clientX;
+        }, { passive: true });
+        certCarousel.addEventListener("touchend", (e) => {
+            const dx = e.changedTouches[0].clientX - touchStartX;
+            if (Math.abs(dx) > 40) {
+                goTo(dx < 0 ? activeIndex + 1 : activeIndex - 1);
+            }
+        }, { passive: true });
+
+        renderCarousel();
+    }
+})();
+
+
+/* ==========================================================================
+   ELECTRIC BORDER (PLAIN JS RECREATION FOR CONTACT CHAT BOX)
+   ========================================================================== */
+
+(() => {
+    const box = document.getElementById("electricContactBox");
+    const canvas = document.getElementById("electricBorderCanvas");
+    const contactSection = document.getElementById("contact");
+    if (!box || !canvas) return;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const COLOR = "#7df9ff";
+    const RADIUS = 24;
+    const PAD = 10;
+    const STRANDS = 3;
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let rafId = null;
+    let isVisible = true;
+    let pointerX = -9999;
+    let pointerY = -9999;
+    let jolt = 0;
+
+    function resize() {
+        const rect = box.getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = rect.width + PAD * 2;
+        height = rect.height + PAD * 2;
+        canvas.width = Math.max(1, Math.floor(width * dpr));
+        canvas.height = Math.max(1, Math.floor(height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (prefersReducedMotion) drawStatic();
+    }
+
+    function getRoundedRectPoint(t, x, y, w, h, r) {
+        const straightW = Math.max(0, w - 2 * r);
+        const straightH = Math.max(0, h - 2 * r);
+        const arcLen = (Math.PI * r) / 2;
+        const total = 2 * (straightW + straightH) + 4 * arcLen;
+        let d = ((t % 1) + 1) % 1 * total;
+
+        if (d < straightW) return [x + r + d, y];
+        d -= straightW;
+        if (d < arcLen) {
+            const a = -Math.PI / 2 + (d / arcLen) * (Math.PI / 2);
+            return [x + w - r + Math.cos(a) * r, y + r + Math.sin(a) * r];
+        }
+        d -= arcLen;
+        if (d < straightH) return [x + w, y + r + d];
+        d -= straightH;
+        if (d < arcLen) {
+            const a = (d / arcLen) * (Math.PI / 2);
+            return [x + w - r + Math.cos(a) * r, y + h - r + Math.sin(a) * r];
+        }
+        d -= arcLen;
+        if (d < straightW) return [x + w - r - d, y + h];
+        d -= straightW;
+        if (d < arcLen) {
+            const a = Math.PI / 2 + (d / arcLen) * (Math.PI / 2);
+            return [x + r + Math.cos(a) * r, y + h - r + Math.sin(a) * r];
+        }
+        d -= arcLen;
+        if (d < straightH) return [x, y + h - r - d];
+        d -= straightH;
+        const a = Math.PI + (d / arcLen) * (Math.PI / 2);
+        return [x + r + Math.cos(a) * r, y + r + Math.sin(a) * r];
+    }
+
+    function drawStatic() {
+        ctx.clearRect(0, 0, width, height);
+        const w = width - PAD * 2;
+        const h = height - PAD * 2;
+        if (w <= 0 || h <= 0) return;
+        ctx.save();
+        ctx.strokeStyle = COLOR;
+        ctx.lineWidth = 1.5;
+        ctx.shadowColor = COLOR;
+        ctx.shadowBlur = 10;
+        ctx.globalAlpha = 0.7;
+        ctx.beginPath();
+        ctx.roundRect(PAD, PAD, w, h, RADIUS);
+        ctx.stroke();
+        ctx.restore();
+    }
+
+    function render(now) {
+        if (!isVisible || document.hidden || prefersReducedMotion) {
+            rafId = null;
+            return;
+        }
+
+        ctx.clearRect(0, 0, width, height);
+        const w = width - PAD * 2;
+        const h = height - PAD * 2;
+        if (w > 0 && h > 0) {
+            const steps = 110;
+            const time = now * 0.004;
+            jolt *= 0.9;
+
+            for (let s = 0; s < STRANDS; s++) {
+                ctx.save();
+                ctx.strokeStyle = COLOR;
+                ctx.lineWidth = s === 0 ? 1.8 : 1.1;
+                ctx.globalAlpha = s === 0 ? 0.9 : 0.45;
+                ctx.shadowColor = COLOR;
+                ctx.shadowBlur = s === 0 ? 14 + jolt * 10 : 8;
+                ctx.beginPath();
+
+                for (let i = 0; i <= steps; i++) {
+                    const t = i / steps;
+                    const [bx, by] = getRoundedRectPoint(t, PAD, PAD, w, h, RADIUS);
+                    const dx = bx - pointerX;
+                    const dy = by - pointerY;
+                    const dist = Math.hypot(dx, dy);
+                    const surge = dist < 140 ? (1 - dist / 140) * 6.5 : 0;
+                    const amp = 1.8 + surge + jolt * 6;
+                    const n = Math.sin(t * 48 + time * (1.8 + s * 0.6) + s * 2.1) *
+                              Math.cos(t * 23 - time * 1.3 + s);
+                    const nx = bx + n * amp;
+                    const ny = by + Math.cos(t * 37 + time * 2.1 + s) * amp;
+
+                    if (i === 0) ctx.moveTo(nx, ny);
+                    else ctx.lineTo(nx, ny);
+                }
+
+                ctx.closePath();
+                ctx.stroke();
+                ctx.restore();
+            }
+        }
+
+        rafId = requestAnimationFrame(render);
+    }
+
+    function start() {
+        if (!prefersReducedMotion && !rafId && isVisible && !document.hidden) {
+            rafId = requestAnimationFrame(render);
+        }
+    }
+
+    box.addEventListener("pointermove", (e) => {
+        const rect = canvas.getBoundingClientRect();
+        pointerX = e.clientX - rect.left;
+        pointerY = e.clientY - rect.top;
+    });
+
+    box.addEventListener("pointerleave", () => {
+        pointerX = -9999;
+        pointerY = -9999;
+    });
+
+    box.addEventListener("click", () => {
+        if (!prefersReducedMotion) jolt = 1;
+    });
+
+    if (typeof ResizeObserver !== "undefined") {
+        new ResizeObserver(resize).observe(box);
+    } else {
+        window.addEventListener("resize", resize);
+    }
+
+    if (contactSection && typeof IntersectionObserver !== "undefined") {
+        new IntersectionObserver((entries) => {
+            isVisible = entries[0].isIntersecting;
+            if (isVisible) start();
+        }, { threshold: 0.05 }).observe(contactSection);
+    }
+
+    document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && isVisible) start();
+    });
+
+    resize();
+    start();
+})();

@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <defs>
     <linearGradient id="neonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ff70a6"/>
-      <stop offset="100%" stop-color="#ff2a85"/>
+      <stop offset="0%" stop-color="#F4C76B"/>
+      <stop offset="100%" stop-color="#E6A84B"/>
     </linearGradient>
     <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="#ff2a85" flood-opacity="0.8"/>
+      <feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="#E6A84B" flood-opacity="0.7"/>
     </filter>
   </defs>
-  <rect width="64" height="64" rx="16" fill="#090816"/>
-  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#ff2a85" stroke-width="2" stroke-opacity="0.5"/>
+  <rect width="64" height="64" rx="16" fill="#11110F"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#E6A84B" stroke-width="2" stroke-opacity="0.4"/>
   <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="24" font-weight="900" fill="url(#neonGrad)" filter="url(#glow)" letter-spacing="-1">SR</text>
 </svg>
