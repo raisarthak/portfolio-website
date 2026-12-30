@@ -344,7 +344,7 @@ typeProfession();
 
 const copyright = document.querySelector(".copyright p");
 if (copyright) {
-    copyright.textContent = `© ${new Date().getFullYear()} Sarthak Rai. All Rights Reserved.`;
+    copyright.textContent = "© 2027 Sarthak Rai. All Rights Reserved.";
 }
 
 
