@@ -6404,26 +6404,9 @@ section[id] {
    ========================================================================== */
 
 #home {
-    --finish-shine: linear-gradient(110deg, var(--text-primary) 20%, #ffffff 42%, #b8c0cc 50%, var(--text-primary) 72%);
-    --finish-ring: linear-gradient(135deg, #f4f4f5, #71717a, #e4e4e7, #52525b);
-    --finish-glow: rgba(228, 228, 231, 0.28);
-}
-
-#home[data-hero-finish="amber"] {
     --finish-shine: linear-gradient(110deg, var(--text-primary) 20%, #f4c76b 45%, #e6a84b 55%, var(--text-primary) 75%);
     --finish-ring: linear-gradient(135deg, #f4c76b, #9a6d0b, #e6a84b, #704b06);
     --finish-glow: rgba(230, 168, 75, 0.34);
-}
-
-#home[data-hero-finish="iris"] {
-    --finish-shine: linear-gradient(110deg, var(--text-primary) 20%, #c4b5fd 42%, #67e8f9 55%, var(--text-primary) 75%);
-    --finish-ring: linear-gradient(135deg, #a78bfa, #06b6d4, #c084fc, #4f46e5);
-    --finish-glow: rgba(167, 139, 250, 0.34);
-}
-
-body.light-mode #home[data-hero-finish="chrome"],
-body.light-mode #home:not([data-hero-finish]) {
-    --finish-shine: linear-gradient(110deg, #1a1816 20%, #71717a 45%, #27272a 55%, #1a1816 75%);
 }
 
 #home .hero-title {
@@ -7219,4 +7202,17 @@ body.light-mode .tubelight-pill {
     .tubelight-list li a .tl-icon {
         pointer-events: none;
     }
+}
+
+
+/* Ensure html/body use overflow-x: clip so anchor & smooth scrolling work on all browsers */
+html,
+body {
+    overflow-x: clip;
+}
+
+
+.tubelight-pill,
+.tubelight-row > a.specular-button {
+    pointer-events: auto;
 }

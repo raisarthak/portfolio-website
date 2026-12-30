@@ -464,11 +464,6 @@
                 <div class="profile-circle hero-profile-frame">
                     <img src="images/profile.png" alt="Sarthak Rai">
                 </div>
-                <div class="hero-finish-controls" role="group" aria-label="Hero finish">
-                    <button type="button" class="finish-btn is-active" data-finish="chrome">Chrome</button>
-                    <button type="button" class="finish-btn" data-finish="amber">Amber</button>
-                    <button type="button" class="finish-btn" data-finish="iris">Iris</button>
-                </div>
             </div>
 
         </section>
@@ -742,7 +737,7 @@
             <div class="copyright">
 
                 <p>
-                    © 2026 Sarthak Rai. All rights reserved.
+                    © 2027 Sarthak Rai. All rights reserved.
                 </p>
 
             </div>
@@ -890,14 +885,49 @@
                 `;
             }
 
-            function goTo(index) {
-                if (total >= 3) {
-                    activeIndex = ((index % total) + total) % total;
-                } else {
-                    activeIndex = Math.max(0, Math.min(total - 1, index));
-                }
-                renderGallery();
+            let autoTimer = null;
+            let isSectionVisible = true;
+
+            function startAuto() {
+                if (prefersReducedMotion || autoTimer || !isSectionVisible || total <= 1) return;
+                autoTimer = setInterval(() => {
+                    goTo(activeIndex + 1, false);
+                }, 4000);
             }
+
+            function stopAuto() {
+                if (autoTimer) {
+                    clearInterval(autoTimer);
+                    autoTimer = null;
+                }
+            }
+
+            function goTo(index, resetTimer = true) {
+                activeIndex = ((index % total) + total) % total;
+                renderGallery();
+                if (resetTimer) {
+                    stopAuto();
+                    startAuto();
+                }
+            }
+
+            [gallery, details].forEach((el) => {
+                el.addEventListener("pointerenter", stopAuto);
+                el.addEventListener("pointerleave", startAuto);
+                el.addEventListener("focusin", stopAuto);
+                el.addEventListener("focusout", startAuto);
+            });
+
+            const projectsSection = document.getElementById("projects");
+            if (projectsSection && typeof IntersectionObserver !== "undefined") {
+                new IntersectionObserver((entries) => {
+                    isSectionVisible = entries[0].isIntersecting;
+                    if (isSectionVisible) startAuto();
+                    else stopAuto();
+                }, { threshold: 0.05 }).observe(projectsSection);
+            }
+
+            startAuto();
 
             cards.forEach((card, i) => {
                 card.addEventListener("click", () => goTo(i));

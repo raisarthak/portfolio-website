@@ -138,17 +138,32 @@ function selectGooeyTab(index, triggerEffect = true) {
     }
 }
 
-if (gooeyNavItems.length) {
-    gooeyNavItems.forEach((li, index) => {
-        const link = li.querySelector("a");
-        if (link) {
-            link.addEventListener("click", (e) => {
-                isProgrammaticScroll = true;
-                selectGooeyTab(index, true);
-                setTimeout(() => { isProgrammaticScroll = false; }, 800);
-            });
+window.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (!href || href === "#") return;
+    const target = document.getElementById(href.slice(1));
+    if (!target) return;
+
+    e.preventDefault();
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    if (window.location.hash !== href) {
+        history.pushState(null, "", href);
+    }
+
+    const navList = document.getElementById("gooeyNavList");
+    if (navList) {
+        const items = Array.from(navList.querySelectorAll("li"));
+        const idx = items.findIndex((li) => li.querySelector(`a[href="${href}"]`));
+        if (idx >= 0) {
+            isProgrammaticScroll = true;
+            selectGooeyTab(idx, true);
+            setTimeout(() => { isProgrammaticScroll = false; }, 800);
         }
-    });
+    }
+}, true);
 
     window.addEventListener("resize", () => {
         if (gooeyNavItems[currentGooeyIndex]) {
@@ -159,7 +174,6 @@ if (gooeyNavItems.length) {
     setTimeout(() => {
         selectGooeyTab(0, false);
     }, 150);
-}
 
 
 /* ================= DARK / LIGHT MODE ================= */
@@ -210,8 +224,8 @@ const navHrefMap = {
     projects: 2,
     skills: 3,
     certifications: 4,
-    resume: 5,
-    contact: 6
+    contact: 5,
+    resume: 6
 };
 
 window.addEventListener("scroll", () => {
@@ -1221,25 +1235,6 @@ function logAnalyticsEvent(eventName, eventParams = {}) {
         });
     }
     syncActive();
-})();
-
-
-/* ==========================================================================
-   HERO FINISH CONTROLS (CHROME / AMBER / IRIS)
-   ========================================================================== */
-
-(() => {
-    const hero = document.getElementById("home");
-    const buttons = document.querySelectorAll(".hero-finish-controls .finish-btn");
-    if (!hero || !buttons.length) return;
-
-    buttons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-            const finish = btn.getAttribute("data-finish") || "chrome";
-            hero.setAttribute("data-hero-finish", finish);
-            buttons.forEach((b) => b.classList.toggle("is-active", b === btn));
-        });
-    });
 })();
 
 
