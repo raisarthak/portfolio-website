@@ -130,24 +130,11 @@ function selectGooeyTab(index, triggerEffect = true) {
         }
     });
 
-    const activeLi = gooeyNavItems[index];
-    updateGooeyEffectPosition(activeLi);
-
     if (gooeyFilter) {
         const particles = gooeyFilter.querySelectorAll(".particle");
         particles.forEach((p) => {
             try { gooeyFilter.removeChild(p); } catch (err) {}
         });
-    }
-
-    if (gooeyText) {
-        gooeyText.classList.remove("active");
-        void gooeyText.offsetWidth;
-        gooeyText.classList.add("active");
-    }
-
-    if (triggerEffect && gooeyFilter) {
-        makeNavbarParticles(gooeyFilter);
     }
 }
 
@@ -220,8 +207,8 @@ const pageSections = document.querySelectorAll("section[id]");
 const navHrefMap = {
     home: 0,
     about: 1,
-    skills: 2,
-    projects: 3,
+    projects: 2,
+    skills: 3,
     certifications: 4,
     resume: 5,
     contact: 6
@@ -691,27 +678,65 @@ function logAnalyticsEvent(eventName, eventParams = {}) {
             });
 
             const current = CERTIFICATES[activeIndex];
-            const hasUrl = Boolean(current.url);
+            const fileUrl = current.file || current.url;
+            const verifyUrl = current.verifyUrl || "";
+            const hasFile = Boolean(fileUrl);
+            const hasVerify = Boolean(verifyUrl);
+            const statusText = current.status || (hasFile ? "Verified" : "In Progress");
             certDetails.innerHTML = `
+                <span class="cert-selected-label">SELECTED CREDENTIAL</span>
                 <div class="cert-details-top">
                     <h3>${current.title}</h3>
                     <span class="cert-meta-date">${current.date}</span>
                 </div>
-                <p class="cert-meta-issuer">${current.issuer}</p>
+                <div class="cert-meta-row">
+                    <p class="cert-meta-issuer">${current.issuer}</p>
+                    <span class="cert-status-badge">${statusText}</span>
+                </div>
                 <p class="cert-meta-desc">${current.description}</p>
                 <div class="cert-meta-skills">
                     ${(current.skills || []).map((s) => `<span>${s}</span>`).join("")}
                 </div>
-                <a href="${hasUrl ? current.url : "#"}" class="cert-view-btn" ${hasUrl ? 'target="_blank" rel="noopener noreferrer"' : 'aria-disabled="true"'}>
-                    View certificate &rarr;
-                </a>
+                ${(hasFile || hasVerify) ? `
+                    <div class="cert-actions-row">
+                        ${hasFile ? `<a href="${fileUrl}" class="cert-view-btn" target="_blank" rel="noopener noreferrer">View certificate &rarr;</a>` : ""}
+                        ${hasVerify ? `<a href="${verifyUrl}" class="cert-verify-link" target="_blank" rel="noopener noreferrer">Verify</a>` : ""}
+                    </div>
+                ` : ""}
             `;
         }
 
-        function goTo(index) {
+        let autoTimer = null;
+
+        function startAuto() {
+            if (prefersReducedMotion || autoTimer || CERTIFICATES.length <= 1) return;
+            autoTimer = setInterval(() => {
+                goTo(activeIndex + 1, false);
+            }, 2200);
+        }
+
+        function stopAuto() {
+            if (autoTimer) {
+                clearInterval(autoTimer);
+                autoTimer = null;
+            }
+        }
+
+        function goTo(index, resetTimer = true) {
             activeIndex = (index + CERTIFICATES.length) % CERTIFICATES.length;
             renderCarousel();
+            if (resetTimer) {
+                stopAuto();
+                startAuto();
+            }
         }
+
+        certCarousel.addEventListener("pointerenter", stopAuto);
+        certCarousel.addEventListener("pointerleave", startAuto);
+        certCarousel.addEventListener("focusin", stopAuto);
+        certCarousel.addEventListener("focusout", startAuto);
+
+        startAuto();
 
         slides.forEach((slide, i) => {
             slide.addEventListener("click", () => goTo(i));
@@ -731,17 +756,22 @@ function logAnalyticsEvent(eventName, eventParams = {}) {
             if (e.key === "ArrowRight") goTo(activeIndex + 1);
         });
 
-        // Touch swipe support
-        let touchStartX = 0;
-        certCarousel.addEventListener("touchstart", (e) => {
-            touchStartX = e.changedTouches[0].clientX;
-        }, { passive: true });
-        certCarousel.addEventListener("touchend", (e) => {
-            const dx = e.changedTouches[0].clientX - touchStartX;
+        // Mouse drag & touch swipe support
+        let dragStartX = 0;
+        let isDragging = false;
+        certCarousel.addEventListener("pointerdown", (e) => {
+            if (e.target.closest("button, a")) return;
+            isDragging = true;
+            dragStartX = e.clientX;
+        });
+        window.addEventListener("pointerup", (e) => {
+            if (!isDragging) return;
+            isDragging = false;
+            const dx = e.clientX - dragStartX;
             if (Math.abs(dx) > 40) {
                 goTo(dx < 0 ? activeIndex + 1 : activeIndex - 1);
             }
-        }, { passive: true });
+        });
 
         renderCarousel();
     }
@@ -927,4 +957,509 @@ function logAnalyticsEvent(eventName, eventParams = {}) {
 
     resize();
     start();
+})();
+
+
+/* ==========================================================================
+   GYROSCOPE CURSOR (ZERO-LAG TIP + SPRING ROTATION)
+   ========================================================================== */
+
+(() => {
+    const cursor = document.getElementById("gyroCursor");
+    if (!cursor) return;
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isTouch = window.matchMedia("(pointer: coarse)").matches;
+    if (prefersReducedMotion || isTouch) return;
+
+    const REST_ANGLE = 0; // Tip at (2, 2) naturally points up-left
+    let mouseX = -100;
+    let mouseY = -100;
+    let prevX = -100;
+    let prevY = -100;
+
+    let angle = REST_ANGLE;
+    let targetAngle = REST_ANGLE;
+    let angularVel = 0;
+
+    let scale = 1;
+    let targetScale = 1;
+    let isHoveringInteractive = false;
+    let isPressed = false;
+
+    let idleTimer = null;
+    let rafId = null;
+    let lastTime = performance.now();
+
+    function shortestAngleDiff(from, to) {
+        let diff = ((to - from + 180) % 360 + 360) % 360 - 180;
+        return diff < -180 ? diff + 360 : diff;
+    }
+
+    function updateScale() {
+        targetScale = isPressed ? 0.88 : (isHoveringInteractive ? 1.16 : 1);
+    }
+
+    function render(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        // Spring physics for rotation
+        const diff = shortestAngleDiff(angle, targetAngle);
+        const stiffness = 220;
+        const damping = 18;
+        angularVel += (diff * stiffness - angularVel * damping) * dt;
+        angle += angularVel * dt;
+
+        // Smooth scale
+        scale += (targetScale - scale) * Math.min(1, dt * 18);
+
+        // Tip sits at (2px, 2px) inside the 22x22 SVG
+        cursor.style.transform = `translate3d(${mouseX - 2}px, ${mouseY - 2}px, 0) rotate(${angle.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+
+        const settling =
+            Math.abs(diff) > 0.15 ||
+            Math.abs(angularVel) > 0.5 ||
+            Math.abs(targetScale - scale) > 0.005;
+
+        if (settling) {
+            rafId = requestAnimationFrame(render);
+        } else {
+            angle = targetAngle;
+            scale = targetScale;
+            cursor.style.transform = `translate3d(${mouseX - 2}px, ${mouseY - 2}px, 0) rotate(${angle.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+            rafId = null;
+        }
+    }
+
+    function wake() {
+        if (!rafId) {
+            lastTime = performance.now();
+            rafId = requestAnimationFrame(render);
+        }
+    }
+
+    window.addEventListener("pointermove", (e) => {
+        if (e.pointerType === "touch") return;
+
+        const inTextInput = Boolean(e.target.closest("input, textarea, select"));
+        if (inTextInput) {
+            cursor.classList.remove("is-active");
+            document.body.classList.remove("has-custom-cursor");
+            return;
+        }
+
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+
+        if (!cursor.classList.contains("is-active")) {
+            prevX = mouseX;
+            prevY = mouseY;
+            cursor.classList.add("is-active");
+            document.body.classList.add("has-custom-cursor");
+        }
+
+        const dx = mouseX - prevX;
+        const dy = mouseY - prevY;
+        const dist = Math.hypot(dx, dy);
+
+        // Ignore tiny movements to avoid jitter
+        if (dist > 2) {
+            // SVG arrowhead points up-left (-135deg in atan2), so add 135deg
+            targetAngle = (Math.atan2(dy, dx) * 180) / Math.PI + 135;
+            prevX = mouseX;
+            prevY = mouseY;
+        }
+
+        isHoveringInteractive = Boolean(e.target.closest("a, button, [role='button']"));
+        updateScale();
+
+        // Immediate tip placement (zero lag)
+        cursor.style.transform = `translate3d(${mouseX - 2}px, ${mouseY - 2}px, 0) rotate(${angle.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        wake();
+
+        clearTimeout(idleTimer);
+        idleTimer = setTimeout(() => {
+            targetAngle = REST_ANGLE;
+            wake();
+        }, 160);
+    }, { passive: true });
+
+    window.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "touch") return;
+        isPressed = true;
+        updateScale();
+        wake();
+    }, { passive: true });
+
+    window.addEventListener("pointerup", () => {
+        isPressed = false;
+        updateScale();
+        wake();
+    }, { passive: true });
+
+    document.documentElement.addEventListener("pointerleave", () => {
+        cursor.classList.remove("is-active");
+        document.body.classList.remove("has-custom-cursor");
+    });
+})();
+
+
+/* ==========================================================================
+   CERTIFICATES LIGHTBOX (CLICK ACTIVE CERT OR VIEW BUTTON TO ENLARGE)
+   ========================================================================== */
+
+(() => {
+    const track = document.getElementById("certTrack");
+    if (!track) return;
+
+    const lightbox = document.createElement("div");
+    lightbox.className = "cert-lightbox";
+    lightbox.setAttribute("role", "dialog");
+    lightbox.setAttribute("aria-modal", "true");
+    lightbox.setAttribute("aria-label", "Certificate preview");
+    lightbox.innerHTML = `<img src="" alt="Certificate preview">`;
+    document.body.appendChild(lightbox);
+
+    const lbImg = lightbox.querySelector("img");
+
+    function openLightbox(src, alt) {
+        if (!src) return;
+        lbImg.src = src;
+        lbImg.alt = alt || "Certificate preview";
+        lightbox.classList.add("is-open");
+    }
+
+    function closeLightbox() {
+        lightbox.classList.remove("is-open");
+        lbImg.src = "";
+    }
+
+    track.addEventListener("click", (e) => {
+        const slide = e.target.closest(".cert-slide.is-center");
+        if (!slide) return;
+        const img = slide.querySelector("img");
+        if (img && img.src) openLightbox(img.src, img.alt);
+    });
+
+    lightbox.addEventListener("click", closeLightbox);
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lightbox.classList.contains("is-open")) {
+            closeLightbox();
+        }
+    });
+})();
+
+
+/* ==========================================================================
+   MOBILE NAVBAR MENU & ACTIVE SECTION LABEL SYNC
+   ========================================================================== */
+
+(() => {
+    const menuBtn = document.getElementById("mobileMenuBtn");
+    const mobileMenu = document.getElementById("mobileNavMenu");
+    const sectionLabel = document.getElementById("mobileSectionLabel");
+    if (!menuBtn || !mobileMenu) return;
+
+    const mobileItems = Array.from(mobileMenu.querySelectorAll("li"));
+    const sectionNames = {
+        home: "Home",
+        about: "About",
+        skills: "Skills",
+        projects: "Projects",
+        certifications: "Certificates",
+        contact: "Contact"
+    };
+
+    function setOpen(open) {
+        mobileMenu.classList.toggle("is-open", open);
+        menuBtn.setAttribute("aria-expanded", String(open));
+        mobileMenu.setAttribute("aria-hidden", String(!open));
+    }
+
+    menuBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setOpen(!mobileMenu.classList.contains("is-open"));
+    });
+
+    mobileMenu.addEventListener("click", (e) => {
+        if (e.target.closest("a")) setOpen(false);
+    });
+
+    document.addEventListener("click", (e) => {
+        if (mobileMenu.classList.contains("is-open") && !e.target.closest(".gooey-nav-wrapper")) {
+            setOpen(false);
+        }
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && mobileMenu.classList.contains("is-open")) {
+            setOpen(false);
+        }
+    });
+
+    function syncActive() {
+        const activeDesktop = document.querySelector("#gooeyNavList li.active a");
+        if (!activeDesktop) return;
+        const href = activeDesktop.getAttribute("href") || "#home";
+        const id = href.replace("#", "");
+        if (sectionLabel && sectionNames[id]) {
+            sectionLabel.textContent = sectionNames[id];
+        }
+        mobileItems.forEach((li) => {
+            const a = li.querySelector("a");
+            li.classList.toggle("active", Boolean(a && a.getAttribute("href") === href));
+        });
+    }
+
+    const navList = document.getElementById("gooeyNavList");
+    if (navList) {
+        new MutationObserver(syncActive).observe(navList, {
+            subtree: true,
+            attributes: true,
+            attributeFilter: ["class"]
+        });
+    }
+    syncActive();
+})();
+
+
+/* ==========================================================================
+   HERO FINISH CONTROLS (CHROME / AMBER / IRIS)
+   ========================================================================== */
+
+(() => {
+    const hero = document.getElementById("home");
+    const buttons = document.querySelectorAll(".hero-finish-controls .finish-btn");
+    if (!hero || !buttons.length) return;
+
+    buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const finish = btn.getAttribute("data-finish") || "chrome";
+            hero.setAttribute("data-hero-finish", finish);
+            buttons.forEach((b) => b.classList.toggle("is-active", b === btn));
+        });
+    });
+})();
+
+
+/* ==========================================================================
+   SKILLS ORBIT & INFO PANEL (PLAIN JS)
+   ========================================================================== */
+
+(() => {
+    const wrap = document.getElementById("skillsOrbitWrap");
+    const nodesContainer = document.getElementById("skillsOrbitNodes");
+    const linesSvg = document.getElementById("skillsOrbitLines");
+    const coreBtn = document.getElementById("skillsOrbitCore");
+    const labelEl = document.getElementById("skillsOrbitLabel");
+    const mobileGrid = document.getElementById("skillsMobileGrid");
+    const infoPanel = document.getElementById("skillsInfoPanel");
+    const skillsSection = document.getElementById("skills");
+    if (!wrap || !nodesContainer || !linesSvg || !coreBtn || !mobileGrid || !infoPanel) return;
+
+    const SKILLS_ORBIT_DATA = [
+        { name: "Python", short: "Python", ring: 0, category: "Language", what: "A versatile, high-level programming language known for readable syntax and a rich ecosystem.", usedFor: ["Backend APIs & automation", "Data analysis with Pandas & NumPy", "Machine learning & deep learning"], projects: ["E-commerce Customer Behaviour Analysis"] },
+        { name: "JavaScript", short: "JS", ring: 0, category: "Language", what: "The core scripting language of the web for building interactive, dynamic user experiences.", usedFor: ["DOM manipulation & UI logic", "Asynchronous API requests", "Full-stack web applications"], projects: ["WeatherWave"] },
+        { name: "TypeScript", short: "TS", ring: 0, category: "Language", what: "A statically typed superset of JavaScript that catches errors early and scales cleanly.", usedFor: ["Type-safe frontend & backend code", "Clearer component interfaces", "Maintainable large codebases"], projects: [] },
+        { name: "React", short: "React", ring: 0, category: "Frontend", what: "A component-based JavaScript library for building fast, reactive user interfaces.", usedFor: ["Reusable UI components", "Interactive dashboards", "Client-side state management"], projects: ["E-commerce Customer Behaviour Analysis"] },
+        { name: "Node.js", short: "Node.js", ring: 0, category: "Backend", what: "An event-driven JavaScript runtime for executing server-side code outside the browser.", usedFor: ["RESTful API servers", "Real-time backend services", "Build tooling & scripts"], projects: [] },
+        { name: "FastAPI", short: "FastAPI", ring: 0, category: "Backend", what: "A modern, high-performance Python web framework for building APIs with automatic OpenAPI docs.", usedFor: ["Fast asynchronous REST APIs", "Request validation with Pydantic", "Serving ML & analytics endpoints"], projects: ["E-commerce Customer Behaviour Analysis"] },
+        { name: "MySQL", short: "MySQL", ring: 0, category: "Database", what: "A widely used open-source relational database management system based on SQL.", usedFor: ["Structured relational schemas", "Complex joins & aggregations", "Indexed query optimization"], projects: [] },
+        { name: "HTML5", short: "HTML5", ring: 1, category: "Frontend", what: "The standard markup language for structuring semantic, accessible web pages.", usedFor: ["Semantic page structure", "Accessible landmarks & forms", "SEO-friendly documents"], projects: ["WeatherWave"] },
+        { name: "CSS3", short: "CSS3", ring: 1, category: "Frontend", what: "The styling language used to design responsive layouts, themes, and animations.", usedFor: ["Responsive Grid & Flexbox layouts", "Custom properties & theming", "Smooth transitions & keyframes"], projects: ["WeatherWave"] },
+        { name: "Tailwind CSS", short: "Tailwind", ring: 1, category: "Frontend", what: "A utility-first CSS framework for rapidly building custom, consistent interfaces.", usedFor: ["Rapid UI prototyping", "Consistent spacing & color scales", "Responsive component styling"], projects: ["E-commerce Customer Behaviour Analysis"] },
+        { name: "Bootstrap", short: "Bootstrap", ring: 1, category: "Frontend", what: "A front-end toolkit with prebuilt responsive grid systems and UI components.", usedFor: ["Mobile-first grid layouts", "Quickly styling forms & modals", "Cross-browser UI consistency"], projects: [] },
+        { name: "Express.js", short: "Express", ring: 1, category: "Backend", what: "A minimal, flexible Node.js web application framework for APIs and web servers.", usedFor: ["Routing & middleware pipelines", "REST API endpoints", "Server-side request handling"], projects: [] },
+        { name: "Java", short: "Java", ring: 1, category: "Language", what: "A strongly typed, object-oriented programming language built for portability and reliability.", usedFor: ["Object-oriented system design", "Data structures & algorithms", "Backend application logic"], projects: [] },
+        { name: "C / C++", short: "C/C++", ring: 1, category: "Language", what: "Low-level, high-performance languages offering fine-grained memory and hardware control.", usedFor: ["Algorithmic problem solving", "Systems & memory fundamentals", "Performance-critical code"], projects: [] },
+        { name: "Git", short: "Git", ring: 1, category: "Tool", what: "A distributed version control system for tracking code changes and collaborating safely.", usedFor: ["Branching & merging workflows", "Commit history & rollbacks", "Team code collaboration"], projects: [] },
+        { name: "GitHub", short: "GitHub", ring: 2, category: "Tool", what: "A cloud platform for hosting Git repositories, code reviews, and project workflows.", usedFor: ["Repository hosting & Pages", "Pull requests & issue tracking", "Portfolio project publishing"], projects: ["WeatherWave", "E-commerce Customer Behaviour Analysis"] },
+        { name: "VS Code", short: "VS Code", ring: 2, category: "Tool", what: "A lightweight, extensible code editor with built-in debugging and Git integration.", usedFor: ["Daily code editing & linting", "Integrated terminal workflows", "Debugging web & Python apps"], projects: [] },
+        { name: "Docker", short: "Docker", ring: 2, category: "Tool", what: "A containerization platform that packages applications and dependencies consistently.", usedFor: ["Reproducible dev environments", "Containerized backend services", "Consistent deployment builds"], projects: [] },
+        { name: "Vercel", short: "Vercel", ring: 2, category: "Tool", what: "A cloud platform optimized for deploying frontend apps and serverless functions.", usedFor: ["Continuous Git deployments", "Hosting React dashboards", "Fast global edge delivery"], projects: ["E-commerce Customer Behaviour Analysis"] },
+        { name: "Netlify", short: "Netlify", ring: 2, category: "Tool", what: "A web hosting and automation platform for modern static sites and serverless APIs.", usedFor: ["Automated site builds", "Static site hosting", "Preview deployments"], projects: [] },
+        { name: "PyTorch", short: "PyTorch", ring: 2, category: "Tool", what: "An open-source deep learning framework with dynamic computation graphs.", usedFor: ["Building neural networks", "Training & evaluating models", "ML experimentation"], projects: [] },
+        { name: "Scikit-learn", short: "Sklearn", ring: 2, category: "Tool", what: "A Python machine learning library for classical modeling, preprocessing, and evaluation.", usedFor: ["Classification & regression", "Clustering & segmentation", "Feature preprocessing"], projects: [] },
+        { name: "NumPy", short: "NumPy", ring: 2, category: "Tool", what: "The foundational Python library for fast numerical computing and N-dimensional arrays.", usedFor: ["Vectorized math operations", "Matrix & array manipulation", "Data science pipelines"], projects: ["E-commerce Customer Behaviour Analysis"] }
+    ];
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const ringGroups = [[], [], []];
+    SKILLS_ORBIT_DATA.forEach((s) => ringGroups[s.ring].push(s));
+
+    const nodes = [];
+    SKILLS_ORBIT_DATA.forEach((skill, idx) => {
+        const list = ringGroups[skill.ring];
+        const idxInRing = list.indexOf(skill);
+        const baseAngle = (idxInRing / list.length) * Math.PI * 2;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "orbit-node";
+        btn.textContent = skill.short;
+        btn.setAttribute("aria-label", skill.name);
+        nodesContainer.appendChild(btn);
+        nodes.push({ skill, btn, baseAngle, x: 0, y: 0, idx });
+    });
+
+    const mobileButtons = [];
+
+    let selectedIndex = 0;
+    let isPaused = prefersReducedMotion;
+    let isVisible = true;
+    let rafId = null;
+    let elapsed = 0;
+    let lastTime = performance.now();
+
+    const speeds = [0.28, -0.18, 0.12];
+    const radiiPct = [0.19, 0.33, 0.47];
+
+    function renderPanel(skill) {
+        const projectsHtml = (skill.projects && skill.projects.length > 0)
+            ? `<div class="skill-panel-section"><h4>In my projects</h4><div class="skill-panel-projects">${skill.projects.map((pr) => `<span>${pr}</span>`).join("")}</div></div>`
+            : "";
+
+        infoPanel.classList.remove("is-updating");
+        void infoPanel.offsetWidth;
+        infoPanel.classList.add("is-updating");
+        infoPanel.innerHTML = `
+            <div class="skill-panel-head">
+                <h3>${skill.name}</h3>
+                <span class="skill-panel-cat">${skill.category}</span>
+            </div>
+            <div class="skill-panel-section">
+                <h4>What it is</h4>
+                <p>${skill.what}</p>
+            </div>
+            <div class="skill-panel-section">
+                <h4>Used for</h4>
+                <ul class="skill-panel-list">
+                    ${skill.usedFor.map((u) => `<li>${u}</li>`).join("")}
+                </ul>
+            </div>
+            ${projectsHtml}
+        `;
+    }
+
+    function updatePositions() {
+        const w = wrap.clientWidth;
+        const h = wrap.clientHeight;
+        const cx = w / 2;
+        const cy = h / 2;
+
+        nodes.forEach((n) => {
+            n.btn.style.display = "inline-flex";
+            const r = Math.min(w, h) * radiiPct[n.skill.ring];
+            const angle = n.baseAngle + elapsed * speeds[n.skill.ring];
+            n.x = cx + Math.cos(angle) * r;
+            n.y = cy + Math.sin(angle) * r;
+            n.btn.style.left = `${n.x}px`;
+            n.btn.style.top = `${n.y}px`;
+        });
+
+        const activeNode = nodes[selectedIndex];
+        if (activeNode && w > 0) {
+            linesSvg.innerHTML = `<line x1="${cx}" y1="${cy}" x2="${activeNode.x}" y2="${activeNode.y}" stroke="var(--accent)" stroke-width="1.8" stroke-opacity="0.85" />`;
+        } else {
+            linesSvg.innerHTML = "";
+        }
+    }
+
+    function selectSkill(idx) {
+        selectedIndex = idx;
+        const skill = SKILLS_ORBIT_DATA[idx];
+        nodes.forEach((n, i) => n.btn.classList.toggle("is-active", i === idx));
+        mobileButtons.forEach((b, i) => b.classList.toggle("is-active", i === idx));
+        if (labelEl) labelEl.textContent = skill.name;
+        renderPanel(skill);
+        updatePositions();
+    }
+
+    nodes.forEach((n) => {
+        n.btn.addEventListener("click", () => selectSkill(n.idx));
+        n.btn.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                selectSkill(n.idx);
+            }
+        });
+    });
+
+    mobileButtons.forEach((b, idx) => {
+        b.addEventListener("click", () => selectSkill(idx));
+    });
+
+    coreBtn.addEventListener("click", () => {
+        isPaused = !isPaused;
+        coreBtn.setAttribute("aria-pressed", String(isPaused));
+        if (!isPaused && !prefersReducedMotion) wake();
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && selectedIndex !== 0) {
+            selectSkill(0);
+        }
+    });
+
+    function frame(now) {
+        if (isPaused || !isVisible || prefersReducedMotion) {
+            rafId = null;
+            return;
+        }
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+        elapsed += dt;
+        updatePositions();
+        rafId = requestAnimationFrame(frame);
+    }
+
+    function wake() {
+        if (!rafId && !isPaused && isVisible && !prefersReducedMotion) {
+            lastTime = performance.now();
+            rafId = requestAnimationFrame(frame);
+        }
+    }
+
+    if (skillsSection && typeof IntersectionObserver !== "undefined") {
+        new IntersectionObserver((entries) => {
+            isVisible = entries[0].isIntersecting;
+            if (isVisible) wake();
+        }, { threshold: 0.05 }).observe(skillsSection);
+    }
+
+    window.addEventListener("resize", updatePositions);
+    selectSkill(0);
+    wake();
+})();
+
+
+/* ==========================================================================
+   TUBELIGHT LAMP SLIDER
+   ========================================================================== */
+
+(() => {
+    const pill = document.getElementById("tubelightPill");
+    const lamp = document.getElementById("tubelightLamp");
+    const navList = document.getElementById("gooeyNavList");
+    if (!pill || !lamp || !navList) return;
+
+    function moveLamp() {
+        const active = navList.querySelector("li.active a") || navList.querySelector("li a");
+        if (!active) return;
+        const pillRect = pill.getBoundingClientRect();
+        const linkRect = active.getBoundingClientRect();
+        const x = linkRect.left - pillRect.left;
+        lamp.style.width = `${linkRect.width}px`;
+        lamp.style.transform = `translateX(${x}px)`;
+    }
+
+    new MutationObserver(moveLamp).observe(navList, {
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["class"]
+    });
+
+    window.addEventListener("resize", moveLamp);
+    document.fonts?.ready.then(moveLamp);
+    moveLamp();
 })();
