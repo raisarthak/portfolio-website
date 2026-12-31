@@ -1971,6 +1971,7 @@ body.light-mode .cookie-banner {
     color: var(--text-secondary);
     background: linear-gradient(135deg, var(--accent-light), var(--accent));
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
     animation: preloaderPulse 1.6s ease-in-out infinite alternate;
 }
@@ -2365,6 +2366,7 @@ body.light-mode .cookie-banner {
         transparent 75%
     );
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     opacity: 0;
@@ -2532,6 +2534,7 @@ body.light-mode .cookie-banner {
     margin: 0;
     display: -webkit-box;
     -webkit-line-clamp: 2;
+    line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
@@ -4144,6 +4147,7 @@ body.light-mode .cookie-banner {
     color: var(--text-secondary);
     background: linear-gradient(135deg, var(--accent-light), var(--accent));
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
     animation: preloaderPulse 1.6s ease-in-out infinite alternate;
 }
@@ -4538,6 +4542,7 @@ body.light-mode .cookie-banner {
         transparent 75%
     );
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     opacity: 0;
@@ -4705,6 +4710,7 @@ body.light-mode .cookie-banner {
     margin: 0;
     display: -webkit-box;
     -webkit-line-clamp: 2;
+    line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
@@ -6414,6 +6420,7 @@ section[id] {
     background-size: 240% 100%;
     -webkit-background-clip: text;
     background-clip: text;
+    background-clip: text;
     color: transparent;
     animation: heroLiquidShine 8s ease-in-out infinite;
 }
@@ -7236,6 +7243,7 @@ body {
         background: linear-gradient(110deg, var(--text-primary) 20%, #f4c76b 45%, #e6a84b 55%, var(--text-primary) 75%);
         background-size: 240% 100%;
         -webkit-background-clip: text;
+    background-clip: text;
         background-clip: text;
         -webkit-text-fill-color: transparent;
     }
@@ -7249,5 +7257,23 @@ body {
     background-size: 240% 100%;
     -webkit-background-clip: text;
     background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
+}
+
+
+/* Keep certificate date consistently below title regardless of title length */
+#certifications .cert-details-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+
+.footer-quote {
+    text-align: center;
+    font-style: italic;
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    margin-bottom: 12px;
 }

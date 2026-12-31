@@ -623,28 +623,67 @@ function logAnalyticsEvent(eventName, eventParams = {}) {
     /* ---------------- 4. CERTIFICATES 3D CURVED CAROUSEL ---------------- */
     const CERTIFICATES = [
         {
-            title: "Coming Soon",
-            issuer: "Verified Credentials",
-            date: "TBA",
-            skills: ["In Progress"],
-            description: "Upcoming certifications and verified credentials will be showcased here.",
-            url: ""
+            title: "Oracle Cloud Infrastructure Certified Foundations Associate",
+            issuer: "Oracle",
+            date: "24 Oct 2026",
+            skills: ["Cloud Infrastructure", "OCI", "Cloud Foundations"],
+            description: "Foundational certification in Oracle Cloud Infrastructure core services, security, and architecture.",
+            image: "images/certificates/oracle-oci-foundations.png",
+            file: "images/certificates/oracle-oci-foundations.png"
         },
         {
-            title: "Coming Soon",
-            issuer: "Cloud & Backend",
-            date: "TBA",
-            skills: ["In Progress"],
-            description: "Cloud architecture and backend engineering certifications are on the way.",
-            url: ""
+            title: "Getting Started with Cisco Packet Tracer",
+            issuer: "Cisco Networking Academy",
+            date: "24 Aug 2026",
+            skills: ["Cisco Packet Tracer", "Networking"],
+            description: "Hands-on introduction to simulating and configuring networks using Cisco Packet Tracer.",
+            image: "images/certificates/cisco-getting-started-packet-tracer.png",
+            file: "images/certificates/cisco-getting-started-packet-tracer.png"
         },
         {
-            title: "Coming Soon",
-            issuer: "AI & Machine Learning",
-            date: "TBA",
-            skills: ["In Progress"],
-            description: "Machine learning and deep learning specializations will be added here.",
-            url: ""
+            title: "Exploring Networking with Cisco Packet Tracer",
+            issuer: "Cisco Networking Academy",
+            date: "24 Aug 2026",
+            skills: ["Networking", "Routing", "Cisco Packet Tracer"],
+            description: "Practical exploration of network topologies, protocols, and device communication.",
+            image: "images/certificates/cisco-networking-packet-tracer.png",
+            file: "images/certificates/cisco-networking-packet-tracer.png"
+        },
+        {
+            title: "CS207: Fundamentals of Machine Learning",
+            issuer: "Saylor University",
+            date: "24 Aug 2026",
+            skills: ["Machine Learning", "Algorithms", "Data Science"],
+            description: "Core concepts of supervised and unsupervised machine learning models and evaluation.",
+            image: "images/certificates/saylor-machine-learning.png",
+            file: "images/certificates/saylor-machine-learning.png"
+        },
+        {
+            title: "Exploring Internet of Things with Cisco Packet Tracer",
+            issuer: "Cisco Networking Academy",
+            date: "24 Aug 2026",
+            skills: ["IoT", "Cisco Packet Tracer", "Networking"],
+            description: "Building and simulating connected IoT devices and smart environments.",
+            image: "images/certificates/cisco-iot-packet-tracer.png",
+            file: "images/certificates/cisco-iot-packet-tracer.png"
+        },
+        {
+            title: "Python (Basic)",
+            issuer: "HackerRank",
+            date: "9 Aug 2025",
+            skills: ["Python", "Problem Solving"],
+            description: "Verified proficiency in Python fundamentals, data types, and problem solving.",
+            image: "images/certificates/hackerrank-python-basic.png",
+            file: "images/certificates/hackerrank-python-basic.png"
+        },
+        {
+            title: "Introduction to Packet Tracer Exam",
+            issuer: "Cisco Networking Academy",
+            date: "24 Aug 2026",
+            skills: ["Cisco Packet Tracer", "Networking"],
+            description: "Assessment covering network simulation and Packet Tracer fundamentals.",
+            image: "images/certificates/cisco-intro-packet-tracer-exam.png",
+            file: "images/certificates/cisco-intro-packet-tracer-exam.png"
         }
     ];
 
