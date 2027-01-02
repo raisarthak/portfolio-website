@@ -623,6 +623,42 @@ function logAnalyticsEvent(eventName, eventParams = {}) {
     /* ---------------- 4. CERTIFICATES 3D CURVED CAROUSEL ---------------- */
     const CERTIFICATES = [
         {
+            title: "Certificate Course in Artificial Intelligence and Machine Learning using Python",
+            issuer: "NIELIT",
+            date: "January 1, 2027",
+            skills: ["AI & Machine Learning", "Python", "30 Notional Hours"],
+            description: "Successfully completed the online course Certificate Course in Artificial Intelligence and Machine Learning using Python through NDU.DIGITAL.",
+            image: "images/certificates/nielit-ai-ml-python.png",
+            file: "images/certificates/nielit-ai-ml-python.png"
+        },
+        {
+            title: "GenAI Powered Data Analytics Job Simulation",
+            issuer: "Tata / Forage",
+            date: "January 2, 2027",
+            skills: ["GenAI", "Data Analytics", "Risk Profiling"],
+            description: "Completed a practical job simulation covering exploratory data analysis, predicting delinquency with AI, business reporting, and implementing an AI-driven collections strategy.",
+            image: "images/certificates/tata-genai-data-analytics.png",
+            file: "images/certificates/tata-genai-data-analytics.png"
+        },
+        {
+            title: "Data Analysis with Python",
+            issuer: "NIELIT",
+            date: "January 2, 2027",
+            skills: ["Data Analysis", "Python", "15 Notional Hours"],
+            description: "Successfully completed the online course Data Analysis with Python through NDU.DIGITAL.",
+            image: "images/certificates/nielit-data-analysis-python.png",
+            file: "images/certificates/nielit-data-analysis-python.png"
+        },
+        {
+            title: "Risk Job Simulation",
+            issuer: "Goldman Sachs / Forage",
+            date: "October 7, 2026",
+            skills: ["Risk Analysis", "Client Profiling", "Real Estate"],
+            description: "Completed a practical job simulation covering an introduction to risk and evaluating client profiles and real estate investments.",
+            image: "images/certificates/goldman-sachs-risk-simulation.png",
+            file: "images/certificates/goldman-sachs-risk-simulation.png"
+        },
+        {
             title: "Oracle Cloud Infrastructure Certified Foundations Associate",
             issuer: "Oracle",
             date: "24 Oct 2026",
@@ -752,7 +788,7 @@ function logAnalyticsEvent(eventName, eventParams = {}) {
                 </div>
                 ${(hasFile || hasVerify) ? `
                     <div class="cert-actions-row">
-                        ${hasFile ? `<a href="${fileUrl}" class="cert-view-btn" target="_blank" rel="noopener noreferrer">View certificate &rarr;</a>` : ""}
+                        ${hasFile ? `<a href="${fileUrl}" class="cert-view-btn" target="_blank" rel="noopener noreferrer">View Certificate &rarr;</a><a href="${fileUrl}" download class="cert-verify-link">Download Certificate</a>` : ""}
                         ${hasVerify ? `<a href="${verifyUrl}" class="cert-verify-link" target="_blank" rel="noopener noreferrer">Verify</a>` : ""}
                     </div>
                 ` : ""}
